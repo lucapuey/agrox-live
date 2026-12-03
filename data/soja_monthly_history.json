@@ -704,10 +704,10 @@
       "note": "Período futuro/no publicado al momento de preparar el archivo."
     }
   ],
-  "updated_at": "2026-12-02T06:02:09-03:00",
+  "updated_at": "2026-12-03T10:27:18-03:00",
   "last_auto_extension": {
-    "checked_at": "2026-12-02T09:02:02+00:00",
-    "new_months_added_or_filled": 1,
+    "checked_at": "2026-12-03T13:27:13+00:00",
+    "new_months_added_or_filled": 0,
     "method": "Promedio aritmético de observaciones diarias de la pizarra Rosario, mínimo 5 días; meses base ya verificados no se sobrescriben."
   }
 }
