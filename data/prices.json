@@ -1,111 +1,111 @@
 {
   "schema_version": 1,
   "project": "AGROX",
-  "updated_at": "2026-12-13T23:29:32-03:00",
-  "last_checked_at": "2026-12-14T02:29:17+00:00",
+  "updated_at": "2026-12-15T05:40:22-03:00",
+  "last_checked_at": "2026-12-15T08:40:08+00:00",
   "update_timezone": "America/Argentina/Buenos_Aires",
   "sources_status": {
     "Dólar oficial": {
       "status": "ok",
-      "checked_at": "2026-12-14T02:29:17+00:00",
-      "message": "Cotización diaria; 5824 registros históricos recibidos",
+      "checked_at": "2026-12-15T08:40:08+00:00",
+      "message": "Cotización diaria; 5825 registros históricos recibidos",
       "url": "https://api.argentinadatos.com/v1/cotizaciones/dolares/oficial",
-      "records_updated": 5824
+      "records_updated": 5825
     },
     "Dólar MEP": {
       "status": "ok",
-      "checked_at": "2026-12-14T02:29:17+00:00",
-      "message": "Cotización diaria; 2968 registros históricos recibidos",
+      "checked_at": "2026-12-15T08:40:08+00:00",
+      "message": "Cotización diaria; 2969 registros históricos recibidos",
       "url": "https://api.argentinadatos.com/v1/cotizaciones/dolares/bolsa",
-      "records_updated": 2968
+      "records_updated": 2969
     },
     "BCRA A3500": {
       "status": "ok",
-      "checked_at": "2026-12-14T02:29:17+00:00",
+      "checked_at": "2026-12-15T08:40:08+00:00",
       "message": "Serie oficial cargada (526 observaciones)",
       "url": "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/REF",
       "records_updated": 526
     },
     "Granos · pizarra actual": {
       "status": "error",
-      "checked_at": "2026-12-14T02:29:17+00:00",
+      "checked_at": "2026-12-15T08:40:08+00:00",
       "message": "Se conservan los últimos datos: La respuesta no contiene campos USD/t o ARS/t reconocibles",
       "url": "https://granosar.lfcaucino.workers.dev/api/v1/pizarra",
       "records_updated": 0
     },
     "Leche · indicador sectorial": {
       "status": "partial",
-      "checked_at": "2026-12-14T02:29:17+00:00",
+      "checked_at": "2026-12-15T08:40:08+00:00",
       "message": "Fallback de página usado porque /indicadores falló (La respuesta no asocia una fecha de observación al precio de leche; se conserva el dato anterior); SIGLeA 2026-10 convertido a USD/L",
       "url": "https://granos.ar/",
       "records_updated": 1
     },
     "Hacienda · AgroMove/PampaIA": {
       "status": "partial",
-      "checked_at": "2026-12-14T02:29:17+00:00",
+      "checked_at": "2026-12-15T08:40:08+00:00",
       "message": "Se actualizaron 2/3 categorías con fecha y unidad compatibles; Ternero: 403 Client Error: Forbidden for url: https://pampaia.ar/agrodata/invernada",
       "url": "https://agromove.com.ar/cotizaciones/novillo",
       "records_updated": 2
     },
     "Campo Argento · insumos": {
       "status": "partial",
-      "checked_at": "2026-12-14T02:29:17+00:00",
+      "checked_at": "2026-12-15T08:40:08+00:00",
       "message": "Listado inspeccionado; 3 precios actualizados. Los proxies agregan formulaciones distintas.",
       "url": "https://campoargento.com/precios",
       "records_updated": 3
     },
     "Petróleo · Brent spot": {
       "status": "error",
-      "checked_at": "2026-12-14T02:29:17+00:00",
+      "checked_at": "2026-12-15T08:40:08+00:00",
       "message": "Se conserva el último dato: No se reconocieron filas de fecha/precio Brent en la tabla de EIA",
       "url": "https://www.eia.gov/dnav/pet/hist/RBRTEd.htm",
       "records_updated": 0
     },
     "Gas Oil · Surtidores": {
       "status": "ok",
-      "checked_at": "2026-12-14T02:29:17+00:00",
+      "checked_at": "2026-12-15T08:40:08+00:00",
       "message": "Serie mensual YPF CABA cargada (108 meses); última observación 2026-12-01",
       "url": "https://surtidores.com.ar/precios/",
       "records_updated": 108
     },
     "Maquinaria · RNM Maquinac": {
       "status": "error",
-      "checked_at": "2026-12-14T02:29:17+00:00",
-      "message": "Se conserva el último precio: No se pudo extraer el promedio RNM en USD/equipo",
+      "checked_at": "2026-12-15T08:40:08+00:00",
+      "message": "Se conserva el último precio: RNM current price was found but the previous-year comparable was not; preserving previous item",
       "url": "https://maquinac.com/estadistica/rnm-precios-dolares/",
       "records_updated": 0
     },
     "Cerdo · AgroMove/SIO Porcino": {
       "status": "partial",
-      "checked_at": "2026-12-14T02:29:17+00:00",
+      "checked_at": "2026-12-15T08:40:08+00:00",
       "message": "Capón general actualizado al 2026-12-02; convertido a USD/kg con tipo de cambio de referencia",
       "url": "https://agromove.com.ar/cotizaciones/capon-porcino",
       "records_updated": 1
     },
     "Tierra · PampaIA arrendamientos": {
       "status": "error",
-      "checked_at": "2026-12-14T02:29:17+00:00",
+      "checked_at": "2026-12-15T08:40:08+00:00",
       "message": "Se conserva último dato: 403 Client Error: Forbidden for url: https://pampaia.ar/agrodata/arrendamientos",
       "url": "https://pampaia.ar/agrodata/arrendamientos",
       "records_updated": 0
     },
     "Logística · flete CATAC/Granos.ar": {
       "status": "partial",
-      "checked_at": "2026-12-14T02:29:17+00:00",
+      "checked_at": "2026-12-15T08:40:08+00:00",
       "message": "ARS 37,500/t convertidos a USD/t con TC actual; cuadro subyacente Abril 2026",
       "url": "https://granos.ar/",
       "records_updated": 1
     },
     "Maní · BCCBA": {
       "status": "error",
-      "checked_at": "2026-12-14T02:29:17+00:00",
+      "checked_at": "2026-12-15T08:40:08+00:00",
       "message": "No se sustituyó el valor: No se encontró una cotización fechada y expresada en USD/t en la página",
       "url": "https://www.bccba.org.ar/",
       "records_updated": 0
     },
     "World Bank · benchmarks mensuales": {
       "status": "partial",
-      "checked_at": "2026-12-14T02:29:17+00:00",
+      "checked_at": "2026-12-15T08:40:08+00:00",
       "message": "Benchmarks cargados para 6 productos; precios locales no sobrescritos",
       "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
       "records_updated": 6
@@ -119,7 +119,7 @@
     },
     "Soja · histórico mensual desde 2020": {
       "status": "partial",
-      "checked_at": "2026-12-14T02:29:17+00:00",
+      "checked_at": "2026-12-15T08:40:08+00:00",
       "message": "Histórico mensual revisado; 0 meses nuevos/completados. Los meses originales se preservan.",
       "url": "https://granosar.lfcaucino.workers.dev/api/v1/pizarra/historico",
       "records_updated": 0
@@ -3484,6 +3484,12 @@
       {
         "date": "2026-12-11",
         "value": 1629.1393,
+        "source": "BCRA A3500 REF",
+        "quality": "oficial"
+      },
+      {
+        "date": "2026-12-14",
+        "value": 1629.4082,
         "source": "BCRA A3500 REF",
         "quality": "oficial"
       }
@@ -11475,7 +11481,7 @@
         "quality": "benchmark mensual internacional",
         "annual_pct": 15.45
       },
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 2,
@@ -19463,7 +19469,7 @@
         "quality": "benchmark mensual internacional",
         "annual_pct": 2.97
       },
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 3,
@@ -26083,7 +26089,7 @@
         "quality": "benchmark mensual internacional",
         "annual_pct": 7.26
       },
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 4,
@@ -29242,7 +29248,7 @@
       "refresh_status": "error",
       "refresh_note": "Se conservan los últimos datos: La respuesta no contiene campos USD/t o ARS/t reconocibles",
       "source_feed": "granos.ar",
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 5,
@@ -29459,7 +29465,7 @@
       "refresh_status": "partial",
       "refresh_note": "Se actualizaron 2/3 categorías con fecha y unidad compatibles; Ternero: 403 Client Error: Forbidden for url: https://pampaia.ar/agrodata/invernada",
       "source_feed": "agromove-livestock",
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 6,
@@ -29508,7 +29514,7 @@
       "refresh_status": "partial",
       "refresh_note": "Se actualizaron 2/3 categorías con fecha y unidad compatibles; Ternero: 403 Client Error: Forbidden for url: https://pampaia.ar/agrodata/invernada",
       "source_feed": "pampaia-invernada",
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 7,
@@ -29727,7 +29733,7 @@
       "refresh_status": "partial",
       "refresh_note": "Se actualizaron 2/3 categorías con fecha y unidad compatibles; Ternero: 403 Client Error: Forbidden for url: https://pampaia.ar/agrodata/invernada",
       "source_feed": "agromove-livestock",
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 8,
@@ -29782,7 +29788,7 @@
       "refresh_status": "partial",
       "refresh_note": "Fallback de página usado porque /indicadores falló (La respuesta no asocia una fecha de observación al precio de leche; se conserva el dato anterior); SIGLeA 2026-10 convertido a USD/L",
       "source_feed": "granosar/indicadores",
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 9,
@@ -29795,7 +29801,7 @@
       "annual": 12.97,
       "deval": 12.97,
       "quality": "Cotización histórica diaria · fuente secundaria",
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "source": "ArgentinaDatos / DolarAPI",
       "source_url": "https://api.argentinadatos.com/v1/cotizaciones/dolares/oficial",
       "hist": [
@@ -29810,18 +29816,10 @@
       ],
       "real": 0.0,
       "variationQuality": "observed",
-      "variationPeriod": "2025-12-13 → 2026-12-13",
+      "variationPeriod": "2025-12-14 → 2026-12-14",
       "variationMethod": "Calculado automáticamente con dos observaciones comparables de aproximadamente 12 meses. Para precios USD/unidad, la variación nominal es el equivalente ARS; la variación real descuenta la variación del tipo de cambio del mismo período.",
       "variationSourceUrl": "https://api.argentinadatos.com/v1/cotizaciones/dolares/oficial",
       "observations": [
-        {
-          "date": "2020-12-05",
-          "price": 87.0,
-          "ars": 87.0,
-          "fx": null,
-          "source": "ArgentinaDatos/DolarAPI",
-          "quality": "market"
-        },
         {
           "date": "2020-12-06",
           "price": 87.0,
@@ -47413,14 +47411,22 @@
           "fx": null,
           "source": "ArgentinaDatos/DolarAPI",
           "quality": "market"
+        },
+        {
+          "date": "2026-12-14",
+          "price": 1655.0,
+          "ars": 1655.0,
+          "fx": null,
+          "source": "ArgentinaDatos/DolarAPI",
+          "quality": "market"
         }
       ],
       "update_mode": "scheduled_source",
       "refresh_status": "ok",
-      "refresh_note": "Cotización diaria; 5824 registros históricos recibidos",
+      "refresh_note": "Cotización diaria; 5825 registros históricos recibidos",
       "source_feed": "argentinadatos",
       "currency": "ARS per USD",
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 10,
@@ -47431,9 +47437,9 @@
       "price": 1665.4,
       "ars": 1665.4,
       "annual": 12.51,
-      "deval": 13.26,
+      "deval": 13.28,
       "quality": "Cotización histórica diaria · fuente secundaria",
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "source": "ArgentinaDatos / DolarAPI",
       "source_url": "https://api.argentinadatos.com/v1/cotizaciones/dolares/bolsa",
       "hist": [
@@ -47444,20 +47450,12 @@
         "27-oct-25",
         "27-oct-26"
       ],
-      "real": -0.66,
+      "real": -0.68,
       "variationQuality": "observed",
-      "variationPeriod": "2025-12-13 → 2026-12-13",
+      "variationPeriod": "2025-12-14 → 2026-12-14",
       "variationMethod": "Calculado automáticamente con dos observaciones comparables de aproximadamente 12 meses. Para precios USD/unidad, la variación nominal es el equivalente ARS; la variación real descuenta la variación del tipo de cambio del mismo período.",
       "variationSourceUrl": "https://api.argentinadatos.com/v1/cotizaciones/dolares/bolsa",
       "observations": [
-        {
-          "date": "2020-12-05",
-          "price": 142.05,
-          "ars": 142.05,
-          "fx": null,
-          "source": "ArgentinaDatos/DolarAPI",
-          "quality": "market"
-        },
         {
           "date": "2020-12-06",
           "price": 142.05,
@@ -65049,14 +65047,22 @@
           "fx": null,
           "source": "ArgentinaDatos/DolarAPI",
           "quality": "market"
+        },
+        {
+          "date": "2026-12-14",
+          "price": 1665.4,
+          "ars": 1665.4,
+          "fx": null,
+          "source": "ArgentinaDatos/DolarAPI",
+          "quality": "market"
         }
       ],
       "update_mode": "scheduled_source",
       "refresh_status": "ok",
-      "refresh_note": "Cotización diaria; 2968 registros históricos recibidos",
+      "refresh_note": "Cotización diaria; 2969 registros históricos recibidos",
       "source_feed": "argentinadatos",
       "currency": "ARS per USD",
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 11,
@@ -69919,7 +69925,7 @@
         "quality": "benchmark mensual internacional",
         "annual_pct": 51.99
       },
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 12,
@@ -69995,641 +70001,641 @@
       "observations": [
         {
           "date": "2018-01-01",
-          "price": 0.012761339684089629,
+          "price": 0.012759233689875868,
           "ars": 20.79,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2018-02-01",
-          "price": 0.013209429052506437,
+          "price": 0.013207249110443901,
           "ars": 21.52,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2018-03-01",
-          "price": 0.013209429052506437,
+          "price": 0.013207249110443901,
           "ars": 21.52,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2018-04-01",
-          "price": 0.013933737894604838,
+          "price": 0.013931438420403185,
           "ars": 22.7,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2018-05-01",
-          "price": 0.013933737894604838,
+          "price": 0.013931438420403185,
           "ars": 22.7,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2018-06-01",
-          "price": 0.014148575263023856,
+          "price": 0.014146240334374161,
           "ars": 23.05,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2018-07-01",
-          "price": 0.014854469473543483,
+          "price": 0.01485201805170736,
           "ars": 24.2,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2018-08-01",
-          "price": 0.015922518105112315,
+          "price": 0.015919890424020207,
           "ars": 25.94,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2018-09-01",
-          "price": 0.017733290210358316,
+          "price": 0.017730363698918415,
           "ars": 28.89,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2018-10-01",
-          "price": 0.019973737052442354,
+          "price": 0.019970440801758575,
           "ars": 32.54,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2018-11-01",
-          "price": 0.020722598736645784,
+          "price": 0.02071917890188597,
           "ars": 33.76,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2018-12-01",
-          "price": 0.02138552547348161,
+          "price": 0.02138199623642498,
           "ars": 34.84,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2019-01-01",
-          "price": 0.02138552547348161,
+          "price": 0.02138199623642498,
           "ars": 34.84,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2019-02-01",
-          "price": 0.021594224631374368,
+          "price": 0.021590660952853925,
           "ars": 35.18,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2019-03-01",
-          "price": 0.022201907473473878,
+          "price": 0.02219824350951468,
           "ars": 36.17,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2019-04-01",
-          "price": 0.024338004736611532,
+          "price": 0.024333988254140366,
           "ars": 39.65,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2019-05-01",
-          "price": 0.024338004736611532,
+          "price": 0.024333988254140366,
           "ars": 39.65,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2019-06-01",
-          "price": 0.024700159157660734,
+          "price": 0.02469608290912001,
           "ars": 40.24,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2019-07-01",
-          "price": 0.026369752420802813,
+          "price": 0.02636540064055158,
           "ars": 42.96,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2019-08-01",
-          "price": 0.026369752420802813,
+          "price": 0.02636540064055158,
           "ars": 42.96,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2019-09-01",
-          "price": 0.02614263863133128,
+          "price": 0.026138324331496553,
           "ars": 42.59,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2019-10-01",
-          "price": 0.026204020736593853,
+          "price": 0.026199696306916827,
           "ars": 42.69,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2019-11-01",
-          "price": 0.02884345126288464,
+          "price": 0.0288386912499888,
           "ars": 46.99,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2019-12-01",
-          "price": 0.030654223368130642,
+          "price": 0.03064916452488701,
           "ars": 49.94,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2020-01-01",
-          "price": 0.03071560547339322,
+          "price": 0.03071053650030729,
           "ars": 50.04,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2020-02-01",
-          "price": 0.03071560547339322,
+          "price": 0.03071053650030729,
           "ars": 50.04,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2020-03-01",
-          "price": 0.03071560547339322,
+          "price": 0.03071053650030729,
           "ars": 50.04,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2020-04-01",
-          "price": 0.03071560547339322,
+          "price": 0.03071053650030729,
           "ars": 50.04,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2020-05-01",
-          "price": 0.03071560547339322,
+          "price": 0.03071053650030729,
           "ars": 50.04,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2020-06-01",
-          "price": 0.03071560547339322,
+          "price": 0.03071053650030729,
           "ars": 50.04,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2020-07-01",
-          "price": 0.03071560547339322,
+          "price": 0.03071053650030729,
           "ars": 50.04,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2020-08-01",
-          "price": 0.032495686526007934,
+          "price": 0.03249032378749536,
           "ars": 52.94,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2020-09-01",
-          "price": 0.034103897683887434,
+          "price": 0.03409826954350666,
           "ars": 55.56,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2020-10-01",
-          "price": 0.035448165789137856,
+          "price": 0.03544231580521075,
           "ars": 57.75,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2020-11-01",
-          "price": 0.03646097052597037,
+          "price": 0.03645495339964534,
           "ars": 59.4,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2020-12-01",
-          "price": 0.03848657999963539,
+          "price": 0.03848022858851453,
           "ars": 62.7,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2021-01-01",
-          "price": 0.0410646284206636,
+          "price": 0.041057851556166224,
           "ars": 66.9,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2021-02-01",
-          "price": 0.04309023789432862,
+          "price": 0.04308312674503541,
           "ars": 70.2,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2021-03-01",
-          "price": 0.04646625368377032,
+          "price": 0.04645858539315072,
           "ars": 75.7,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2021-04-01",
-          "price": 0.04941259473637399,
+          "price": 0.049404440213324075,
           "ars": 80.5,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2021-05-01",
-          "price": 0.05205202526266477,
+          "price": 0.05204343515639604,
           "ars": 84.8,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2021-06-01",
-          "price": 0.05211340736792735,
+          "price": 0.052104807131816325,
           "ars": 84.9,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2021-07-01",
-          "price": 0.05211340736792735,
+          "price": 0.052104807131816325,
           "ars": 84.9,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2021-08-01",
-          "price": 0.05211340736792735,
+          "price": 0.052104807131816325,
           "ars": 84.9,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2021-09-01",
-          "price": 0.05211340736792735,
+          "price": 0.052104807131816325,
           "ars": 84.9,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2021-10-01",
-          "price": 0.05211340736792735,
+          "price": 0.052104807131816325,
           "ars": 84.9,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2021-11-01",
-          "price": 0.05211340736792735,
+          "price": 0.052104807131816325,
           "ars": 84.9,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2021-12-01",
-          "price": 0.05211340736792735,
+          "price": 0.052104807131816325,
           "ars": 84.9,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2022-01-01",
-          "price": 0.05211340736792735,
+          "price": 0.052104807131816325,
           "ars": 84.9,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2022-02-01",
-          "price": 0.05708535789419603,
+          "price": 0.057075937140858866,
           "ars": 93.0,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2022-03-01",
-          "price": 0.06334633263097883,
+          "price": 0.06333587863372726,
           "ars": 103.2,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2022-04-01",
-          "price": 0.06334633263097883,
+          "price": 0.06333587863372726,
           "ars": 103.2,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2022-05-01",
-          "price": 0.06960730736776162,
+          "price": 0.06959582012659565,
           "ars": 113.4,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2022-06-01",
-          "price": 0.07863047684136033,
+          "price": 0.07861750051337657,
           "ars": 128.1,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2022-07-01",
-          "price": 0.07863047684136033,
+          "price": 0.07861750051337657,
           "ars": 128.1,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2022-08-01",
-          "price": 0.08360242736762902,
+          "price": 0.0835886305224191,
           "ars": 136.2,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2022-09-01",
-          "price": 0.08360242736762902,
+          "price": 0.0835886305224191,
           "ars": 136.2,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2022-10-01",
-          "price": 0.08943372736757378,
+          "price": 0.08941896818734556,
           "ars": 145.7,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2022-11-01",
-          "price": 0.09569470210435657,
+          "price": 0.09567890968021396,
           "ars": 155.9,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2022-12-01",
-          "price": 0.0995003926306363,
+          "price": 0.09948397215627121,
           "ars": 162.1,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2023-01-01",
-          "price": 0.10336746526217862,
+          "price": 0.10335040660774875,
           "ars": 168.4,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2023-02-01",
-          "price": 0.10748006631477124,
+          "price": 0.10746232896090739,
           "ars": 175.1,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2023-03-01",
-          "price": 0.11159266736736387,
+          "price": 0.11157425131406605,
           "ars": 181.8,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2023-04-01",
-          "price": 0.11607356105153192,
+          "price": 0.11605440551974636,
           "ars": 189.1,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2023-05-01",
-          "price": 0.12178209684095154,
+          "price": 0.12176199923383225,
           "ars": 198.4,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2023-06-01",
-          "price": 0.12908656736719812,
+          "price": 0.12906526430884538,
           "ars": 210.3,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2023-07-01",
-          "price": 0.1349178673671429,
+          "price": 0.13489560197377182,
           "ars": 219.8,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2023-08-01",
-          "price": 0.15861135999849735,
+          "price": 0.15858518448599926,
           "ars": 258.4,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2023-09-01",
-          "price": 0.15861135999849735,
+          "price": 0.15858518448599926,
           "ars": 258.4,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2023-10-01",
-          "price": 0.16327639999845317,
+          "price": 0.1632494546179404,
           "ars": 266.0,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2023-11-01",
-          "price": 0.2013333052612505,
+          "price": 0.201300079378513,
           "ars": 328.0,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2023-12-01",
-          "price": 0.3627682421018264,
+          "price": 0.36270837473384504,
           "ars": 591.0,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2024-01-01",
-          "price": 0.45177229473256214,
+          "price": 0.4516977390932487,
           "ars": 736.0,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2024-02-01",
-          "price": 0.4812357052585988,
+          "price": 0.4811562872949823,
           "ars": 784.0,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2024-03-01",
-          "price": 0.5174511473635188,
+          "price": 0.5173657527929465,
           "ars": 843.0,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2024-04-01",
-          "price": 0.5420039894685494,
+          "price": 0.5419145429610579,
           "ars": 883.0,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2024-05-01",
-          "price": 0.5634877263104512,
+          "price": 0.5633947343581552,
           "ars": 918.0,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2024-06-01",
-          "price": 0.5776056105208437,
+          "price": 0.5775102887048194,
           "ars": 941.0,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2024-07-01",
-          "price": 0.6009308105206227,
+          "price": 0.6008316393645251,
           "ars": 979.0,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
         {
           "date": "2024-08-01",
-          "price": 0.6334633263097882,
+          "price": 0.6333587863372726,
           "ars": 1032.0,
-          "fx": 1629.1393,
+          "fx": 1629.4082,
           "source": "Surtidores · YPF CABA · gasoil",
           "quality": "observed monthly"
         },
@@ -70862,7 +70868,7 @@
       "refresh_status": "ok",
       "refresh_note": "Serie mensual YPF CABA cargada (108 meses); última observación 2026-12-01",
       "source_feed": "surtidores",
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 13,
@@ -75980,7 +75986,7 @@
         "quality": "benchmark mensual internacional",
         "annual_pct": 5.58
       },
-      "last_checked_at": "2026-12-14T02:29:17+00:00",
+      "last_checked_at": "2026-12-15T08:40:08+00:00",
       "source_observed_date_known": true
     },
     {
@@ -76270,7 +76276,7 @@
       "refresh_status": "partial",
       "refresh_note": "Listado inspeccionado; 3 precios actualizados. Los proxies agregan formulaciones distintas.",
       "source_feed": "campoargento",
-      "last_checked_at": "2026-12-14T02:29:17+00:00",
+      "last_checked_at": "2026-12-15T08:40:08+00:00",
       "source_observed_date_known": true
     },
     {
@@ -76560,7 +76566,7 @@
       "refresh_status": "partial",
       "refresh_note": "Listado inspeccionado; 3 precios actualizados. Los proxies agregan formulaciones distintas.",
       "source_feed": "campoargento",
-      "last_checked_at": "2026-12-14T02:29:17+00:00",
+      "last_checked_at": "2026-12-15T08:40:08+00:00",
       "source_observed_date_known": true
     },
     {
@@ -81424,7 +81430,7 @@
         "quality": "benchmark mensual internacional",
         "annual_pct": -1.12
       },
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 17,
@@ -81437,7 +81443,7 @@
       "annual": 24.2,
       "deval": 6.19,
       "quality": "Proxy: mediana de formulaciones listadas por proveedor",
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "source": "Campo Argento / precios de proveedores",
       "source_url": "https://campoargento.com/precios",
       "hist": [
@@ -81811,6 +81817,14 @@
           "fx": null,
           "source": "Campo Argento / precios de proveedores",
           "quality": "proxy"
+        },
+        {
+          "date": "2026-12-14",
+          "price": 5.5,
+          "ars": null,
+          "fx": null,
+          "source": "Campo Argento / precios de proveedores",
+          "quality": "proxy"
         }
       ],
       "update_mode": "scheduled_source",
@@ -81818,7 +81832,7 @@
       "refresh_note": "Listado inspeccionado; 3 precios actualizados. Los proxies agregan formulaciones distintas.",
       "source_feed": "campoargento",
       "source_observed_date_known": true,
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 18,
@@ -81831,7 +81845,7 @@
       "annual": -5.19,
       "deval": 6.19,
       "quality": "Proxy: mediana de formulaciones listadas por proveedor",
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "source": "Campo Argento / precios de proveedores",
       "source_url": "https://campoargento.com/precios",
       "hist": [
@@ -82205,6 +82219,14 @@
           "fx": null,
           "source": "Campo Argento / precios de proveedores",
           "quality": "proxy"
+        },
+        {
+          "date": "2026-12-14",
+          "price": 5.0,
+          "ars": null,
+          "fx": null,
+          "source": "Campo Argento / precios de proveedores",
+          "quality": "proxy"
         }
       ],
       "update_mode": "scheduled_source",
@@ -82212,7 +82234,7 @@
       "refresh_note": "Listado inspeccionado; 3 precios actualizados. Los proxies agregan formulaciones distintas.",
       "source_feed": "campoargento",
       "source_observed_date_known": true,
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 19,
@@ -82510,7 +82532,7 @@
       "refresh_note": "Listado inspeccionado; 3 precios actualizados. Los proxies agregan formulaciones distintas.",
       "source_feed": "campoargento",
       "source_observed_date_known": true,
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 20,
@@ -82799,7 +82821,7 @@
       "refresh_status": "partial",
       "refresh_note": "Listado inspeccionado; 3 precios actualizados. Los proxies agregan formulaciones distintas.",
       "source_feed": "campoargento",
-      "last_checked_at": "2026-12-14T02:29:17+00:00",
+      "last_checked_at": "2026-12-15T08:40:08+00:00",
       "source_observed_date_known": true
     },
     {
@@ -82832,7 +82854,7 @@
       "refresh_status": "partial",
       "refresh_note": "Listado inspeccionado; 3 precios actualizados. Los proxies agregan formulaciones distintas.",
       "source_feed": "campoargento",
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 22,
@@ -82864,7 +82886,7 @@
       "refresh_status": "partial",
       "refresh_note": "Listado inspeccionado; 3 precios actualizados. Los proxies agregan formulaciones distintas.",
       "source_feed": "campoargento",
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 23,
@@ -82877,7 +82899,7 @@
       "annual": 11.5,
       "deval": 6.19,
       "quality": "Proxy: mediana de formulaciones listadas por proveedor",
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "source": "Campo Argento / precios de proveedores",
       "source_url": "https://campoargento.com/precios",
       "hist": [
@@ -83251,6 +83273,14 @@
           "fx": null,
           "source": "Campo Argento / precios de proveedores",
           "quality": "proxy"
+        },
+        {
+          "date": "2026-12-14",
+          "price": 18.0,
+          "ars": null,
+          "fx": null,
+          "source": "Campo Argento / precios de proveedores",
+          "quality": "proxy"
         }
       ],
       "update_mode": "scheduled_source",
@@ -83258,7 +83288,7 @@
       "refresh_note": "Listado inspeccionado; 3 precios actualizados. Los proxies agregan formulaciones distintas.",
       "source_feed": "campoargento",
       "source_observed_date_known": true,
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 24,
@@ -83290,7 +83320,7 @@
       "refresh_status": "partial",
       "refresh_note": "Listado inspeccionado; 3 precios actualizados. Los proxies agregan formulaciones distintas.",
       "source_feed": "campoargento",
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 25,
@@ -83326,9 +83356,9 @@
       "observations": [],
       "update_mode": "scheduled_source",
       "refresh_status": "error",
-      "refresh_note": "Se conserva el último precio: No se pudo extraer el promedio RNM en USD/equipo",
+      "refresh_note": "Se conserva el último precio: RNM current price was found but the previous-year comparable was not; preserving previous item",
       "source_feed": "maquinac",
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 26,
@@ -83336,12 +83366,12 @@
       "name": "Flete agrícola",
       "cat": "Logística",
       "unit": "USD/t · zona núcleo→Rosario",
-      "price": 23.01829,
+      "price": 23.01449,
       "ars": 37500.0,
       "annual": -21.39,
       "deval": 6.19,
       "quality": "Proxy estimativo: tarifa CATAC Abril 2026 convertida a USD con tipo de cambio actual; no es una cotización de transportista",
-      "date": "2026-12-13",
+      "date": "2026-12-15",
       "source": "Granos.ar · referencia de flete CATAC núcleo→Rosario",
       "source_url": "https://granos.ar/",
       "hist": [
@@ -83715,6 +83745,14 @@
           "fx": 1629.1393,
           "source": "Granos.ar · referencia CATAC núcleo→Rosario",
           "quality": "proxy tariff converted at current FX"
+        },
+        {
+          "date": "2026-12-15",
+          "price": 23.014490782604383,
+          "ars": 37500.0,
+          "fx": 1629.4082,
+          "source": "Granos.ar · referencia CATAC núcleo→Rosario",
+          "quality": "proxy tariff converted at current FX"
         }
       ],
       "update_mode": "scheduled_source",
@@ -83723,8 +83761,8 @@
       "source_feed": "granosar-freight",
       "tariff_reference_date": "2026-04-01",
       "tariff_reference_ars_t": 37500.0,
-      "conversion_fx_date": "2026-12-13",
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "conversion_fx_date": "2026-12-15",
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 27,
@@ -83774,7 +83812,7 @@
       "refresh_note": "Se conserva último dato: 403 Client Error: Forbidden for url: https://pampaia.ar/agrodata/arrendamientos",
       "source_feed": "pampaia-rent",
       "page_verified_at": "2026-11-17",
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 28,
@@ -86933,7 +86971,7 @@
       "refresh_status": "error",
       "refresh_note": "Se conservan los últimos datos: La respuesta no contiene campos USD/t o ARS/t reconocibles",
       "source_feed": "granos.ar",
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 29,
@@ -86965,7 +87003,7 @@
       "refresh_status": "error",
       "refresh_note": "No se sustituyó el valor: No se encontró una cotización fechada y expresada en USD/t en la página",
       "source_feed": "bccba-peanut",
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     },
     {
       "id": 30,
@@ -87260,7 +87298,7 @@
       "refresh_status": "partial",
       "refresh_note": "Capón general actualizado al 2026-12-02; convertido a USD/kg con tipo de cambio de referencia",
       "source_feed": "agromove-pork",
-      "last_checked_at": "2026-12-14T02:29:17+00:00"
+      "last_checked_at": "2026-12-15T08:40:08+00:00"
     }
   ]
 }
