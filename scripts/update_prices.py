@@ -1418,6 +1418,25 @@ def update_soja_monthly_history(data: dict, status: dict) -> int:
         return 0
 
 
+def normalize_grain_metadata(data: dict) -> int:
+    """Normalize the known Rosario grain series; historical prices are USD per tonne."""
+    normalized = 0
+    for name in ("Soja", "Maíz", "Trigo", "Girasol", "Sorgo"):
+        item = item_by_name(data.get("items", []), name)
+        if not item:
+            continue
+        item["currency"] = "USD"
+        item["unit"] = "USD/t"
+        for obs in item.get("observations", []):
+            # Both historical feeds in these five grain series publish Rosario prices in USD/t.
+            if obs.get("source", "").startswith(("ArgenFields · Cámara Arbitral", "Granos.ar · pizarra")):
+                if obs.get("currency") != "USD" or obs.get("unit") != "USD/t":
+                    normalized += 1
+                obs["currency"] = "USD"
+                obs["unit"] = "USD/t"
+    return normalized
+
+
 def main() -> int:
     data=load_data()
     if len(data.get("items",[])) < 20:
@@ -1432,6 +1451,8 @@ def main() -> int:
     update_grains(data,status,fx_current)
     update_rosario_historical_csv(data,status)
     update_soja_monthly_history(data,status)
+    grain_metadata_normalized = normalize_grain_metadata(data)
+    update_status(status, "Granos · normalización moneda/unidad", True, f"{grain_metadata_normalized} observaciones normalizadas a USD/t; sin conversión de precios", "data/prices.json", grain_metadata_normalized)
     update_milk_from_granos_indicators(data,status,fx_current)
     update_agromove_livestock(data,status,data.get("macro",{}).get("fx_history",[]))
     update_campo_argento(data,status)
