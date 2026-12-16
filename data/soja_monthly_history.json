@@ -6,7 +6,7 @@
   "frequency": "Promedio mensual",
   "coverage": "2020-01 a 2026-10",
   "months_in_axis": 84,
-  "observations": 77,
+  "observations": 83,
   "source_change": "2020: BCP / Bloomberg – Argentina Up River (enero-junio). 2021-octubre 2026: CLAL TESEO – Mercado Rosario.",
   "warnings": [
     "Julio-diciembre 2020: sin dato mensual verificable en la planilla; se conserva el hueco y no se interpola.",
@@ -80,52 +80,52 @@
       "note": null
     },
     {
-      "date": "2020-07",
+      "date": "2020-07-01",
       "year": 2020,
       "month": "Julio",
-      "price": null,
-      "source": "Sin dato verificable",
-      "note": "La serie fuente disponible cubre únicamente enero-junio de 2020; no interpolar."
+      "price": 234.19,
+      "source": "Granos.ar · promedio mensual de pizarra diaria",
+      "note": "Promedio aritmético de 21 observaciones diarias disponibles. Serie móvil de hasta 365 días; metodología/fuente distinta del histórico base."
     },
     {
-      "date": "2020-08",
+      "date": "2020-08-01",
       "year": 2020,
       "month": "Agosto",
-      "price": null,
-      "source": "Sin dato verificable",
-      "note": "La serie fuente disponible cubre únicamente enero-junio de 2020; no interpolar."
+      "price": 244.46,
+      "source": "Granos.ar · promedio mensual de pizarra diaria",
+      "note": "Promedio aritmético de 20 observaciones diarias disponibles. Serie móvil de hasta 365 días; metodología/fuente distinta del histórico base."
     },
     {
-      "date": "2020-09",
+      "date": "2020-09-01",
       "year": 2020,
       "month": "Septiembre",
-      "price": null,
-      "source": "Sin dato verificable",
-      "note": "La serie fuente disponible cubre únicamente enero-junio de 2020; no interpolar."
+      "price": 272.38,
+      "source": "Granos.ar · promedio mensual de pizarra diaria",
+      "note": "Promedio aritmético de 22 observaciones diarias disponibles. Serie móvil de hasta 365 días; metodología/fuente distinta del histórico base."
     },
     {
-      "date": "2020-10",
+      "date": "2020-10-01",
       "year": 2020,
       "month": "Octubre",
-      "price": null,
-      "source": "Sin dato verificable",
-      "note": "La serie fuente disponible cubre únicamente enero-junio de 2020; no interpolar."
+      "price": 321.34,
+      "source": "Granos.ar · promedio mensual de pizarra diaria",
+      "note": "Promedio aritmético de 21 observaciones diarias disponibles. Serie móvil de hasta 365 días; metodología/fuente distinta del histórico base."
     },
     {
-      "date": "2020-11",
+      "date": "2020-11-01",
       "year": 2020,
       "month": "Noviembre",
-      "price": null,
-      "source": "Sin dato verificable",
-      "note": "La serie fuente disponible cubre únicamente enero-junio de 2020; no interpolar."
+      "price": 342.19,
+      "source": "Granos.ar · promedio mensual de pizarra diaria",
+      "note": "Promedio aritmético de 20 observaciones diarias disponibles. Serie móvil de hasta 365 días; metodología/fuente distinta del histórico base."
     },
     {
-      "date": "2020-12",
+      "date": "2020-12-01",
       "year": 2020,
       "month": "Diciembre",
-      "price": null,
-      "source": "Sin dato verificable",
-      "note": "La serie fuente disponible cubre únicamente enero-junio de 2020; no interpolar."
+      "price": 335.18,
+      "source": "Granos.ar · promedio mensual de pizarra diaria",
+      "note": "Promedio aritmético de 18 observaciones diarias disponibles. Serie móvil de hasta 365 días; metodología/fuente distinta del histórico base."
     },
     {
       "date": "2021-01",
@@ -704,10 +704,10 @@
       "note": "Período futuro/no publicado al momento de preparar el archivo."
     }
   ],
-  "updated_at": "2026-12-16T02:02:44-03:00",
+  "updated_at": "2026-12-16T16:25:23-03:00",
   "last_auto_extension": {
-    "checked_at": "2026-12-16T05:02:37+00:00",
-    "new_months_added_or_filled": 0,
+    "checked_at": "2026-12-16T19:25:10+00:00",
+    "new_months_added_or_filled": 6,
     "method": "Promedio aritmético de observaciones diarias de la pizarra Rosario, mínimo 5 días; meses base ya verificados no se sobrescriben."
   }
 }
