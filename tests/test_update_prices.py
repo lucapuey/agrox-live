@@ -24,6 +24,38 @@ class UpdatePricesTests(unittest.TestCase):
         self.assertTrue(updater.merge_obs(item, {"date":"2026-10-01","price":301,"source":"test"}))
         self.assertEqual(item["observations"][0]["price"], 301)
 
+    def test_merge_observation_preserves_currency_and_unit_and_updates_metadata(self):
+        item = {"name":"Soja", "currency":"USD", "unit":"USD/t", "observations":[]}
+        obs = {"date":"2026-12-01", "price":350, "source":"csv", "currency":"USD", "unit":"USD/t", "quality":"pizarra observada"}
+        self.assertTrue(updater.merge_obs(item, obs))
+        saved = item["observations"][0]
+        self.assertEqual(saved["currency"], "USD")
+        self.assertEqual(saved["unit"], "USD/t")
+        self.assertFalse(updater.merge_obs(item, obs))
+        corrected = dict(obs, currency="ARS", unit="ARS/t")
+        self.assertTrue(updater.merge_obs(item, corrected))
+        self.assertEqual(item["observations"][0]["currency"], "ARS")
+
+    def test_rosario_csv_import_keeps_currency_unit_and_estimated_quality(self):
+        data = {"items":[{"name":"Soja", "unit":"USD/t", "currency":"USD", "observations":[]}] }
+        status = {}
+        csv_text = "fecha,precio_usd_t,calidad\n2026-12-01,350,observada\n2026-12-02,351,estimativa\n"
+        class Response:
+            content = csv_text.encode("utf-8")
+            def raise_for_status(self): pass
+        original = updater.SESSION.get
+        original_today = updater.TODAY
+        try:
+            updater.SESSION.get = lambda *args, **kwargs: Response()
+            updater.TODAY = updater.date(2026,12,16)
+            updater.update_rosario_historical_csv(data, status)
+        finally:
+            updater.SESSION.get = original
+            updater.TODAY = original_today
+        obs = data["items"][0]["observations"]
+        self.assertEqual(len(obs), 2)
+        self.assertTrue(all(x["currency"] == "USD" and x["unit"] == "USD/t" for x in obs))
+        self.assertEqual(obs[1]["quality"], "pizarra estimativa")
     def test_real_variation_compound_formula(self):
         annual, deval = 32.0, 10.0
         real = ((1 + annual/100) / (1 + deval/100) - 1) * 100
