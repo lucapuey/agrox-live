@@ -136,11 +136,15 @@ def merge_obs(item: dict, obs: dict) -> bool:
     p = num(obs.get("price"))
     if not d or p is None or p <= 0:
         return False
+    currency = obs.get("currency", item.get("currency"))
+    unit = obs.get("unit", item.get("unit"))
     clean = {
         "date": d.isoformat(),
         "price": p,
         "ars": num(obs.get("ars")),
         "fx": num(obs.get("fx")),
+        "currency": currency,
+        "unit": unit,
         "source": obs.get("source", item.get("source", "")),
         "quality": obs.get("quality", item.get("quality", "")),
     }
@@ -148,13 +152,14 @@ def merge_obs(item: dict, obs: dict) -> bool:
     for i, old in enumerate(obs_list):
         if old.get("date") == clean["date"]:
             # Prefer a record with a value and refresh metadata on an exact-date update.
-            if num(old.get("price")) != clean["price"] or old.get("source") != clean["source"]:
+            comparable_fields = ("price", "source", "currency", "unit", "quality")
+            if any(old.get(k) != clean.get(k) for k in comparable_fields):
                 obs_list[i] = clean
                 item["observations"] = sorted(obs_list, key=lambda a: a.get("date", ""))[-2200:]
                 return True
-            # Fill missing auxiliary fields but do not mark as changed if price stayed stable.
-            for k in ("ars", "fx", "quality"):
-                if old.get(k) is None and clean.get(k) is not None:
+            # Fill missing auxiliary fields without replacing known metadata.
+            for k in ("ars", "fx", "currency", "unit", "quality"):
+                if old.get(k) in (None, "") and clean.get(k) not in (None, ""):
                     old[k] = clean[k]
             return False
     obs_list.append(clean)
@@ -1265,87 +1270,71 @@ def save_atomic(data: dict):
 
 
 def update_rosario_historical_csv(data: dict, status: dict) -> int:
-    """Backfill and refresh daily Rosario board prices from public ArgenFields CSV exports.
-    The source attributes the prices to the Rosario Arbitration Chamber. Values are
-    imported as published; estimated/no-quote records retain their source flag when present.
-    """
+    """Import dated Rosario CSV prices without guessing currency or measurement unit."""
     import csv
     from io import StringIO
+    import unicodedata
     base = "https://www.argenfields.com/datos/pizarra"
-    products = {
-        "soja": "Soja", "maiz": "Maíz", "trigo": "Trigo",
-        "girasol": "Girasol", "sorgo": "Sorgo",
-    }
+    products = {"soja":"Soja", "maiz":"Maíz", "trigo":"Trigo", "girasol":"Girasol", "sorgo":"Sorgo"}
     total = 0
+    def nk(value):
+        raw = unicodedata.normalize("NFKD", str(value or "")).encode("ascii", "ignore").decode().casefold()
+        return re.sub(r"[^a-z0-9]+", "", raw)
     for slug, name in products.items():
         url = f"{base}/{slug}.csv"
         item = item_by_name(data.get("items", []), name)
-        if item is None:
-            continue
+        if item is None: continue
         try:
             response = SESSION.get(url, timeout=TIMEOUT)
             response.raise_for_status()
-            text = response.content.decode("utf-8-sig", errors="replace")
-            reader = csv.DictReader(StringIO(text))
-            if not reader.fieldnames:
-                raise ValueError("CSV sin encabezados")
-            def norm_key(k):
-                import unicodedata
-                raw = unicodedata.normalize("NFKD", str(k or "")).encode("ascii", "ignore").decode().casefold()
-                return re.sub(r"[^a-z0-9]+", "", raw)
+            raw_text = response.content.decode("utf-8-sig", errors="replace")
+            reader = csv.DictReader(StringIO(raw_text))
+            if not reader.fieldnames: raise ValueError("CSV sin encabezados")
+            headers = {nk(h): h for h in reader.fieldnames}
+            date_col = next((headers[k] for k in ("fecha","date","fechaoperacion","fechamercado","periodo") if k in headers), None)
+            if not date_col: raise ValueError(f"No se identifica columna de fecha: {reader.fieldnames}")
+            currency_col = next((h for k,h in headers.items() if k in ("moneda","currency","divisa")), None)
+            unit_col = next((h for k,h in headers.items() if k in ("unidad","unit","unidadmedida")), None)
+            price_cols = [h for k,h in headers.items() if any(x in k for x in ("precio","price","cotizacion","valor")) and not any(x in k for x in ("fecha","variacion","diferencia"))]
+            if not price_cols: raise ValueError(f"No se identifica columna de precio: {reader.fieldnames}")
             rows = list(reader)
-            if not rows:
-                raise ValueError("CSV sin observaciones")
+            if not rows: raise ValueError("CSV sin observaciones")
             added = 0
             for row in rows:
-                cells = {norm_key(k): v for k, v in row.items()}
-                d = None
-                for key in ("fecha", "date", "fechaoperacion", "fechamercado", "periodo"):
-                    if key in cells:
-                        d = parse_date(cells[key]);
-                        if d: break
-                if not d or d < date(2020, 1, 1) or d > TODAY:
-                    continue
-                ars = None; usd = None
-                for key, value in cells.items():
-                    if any(token in key for token in ("ars", "pesos", "precioars", "pesoston")):
-                        ars = num_argentine_thousands(value)
-                        if ars and ars > 0: break
-                for key, value in cells.items():
-                    if any(token in key for token in ("usd", "dolar", "dolares")):
-                        usd = num_argentine_thousands(value)
-                        if usd and usd > 0: break
-                price = usd if usd and usd > 0 else ars
-                if not price or price <= 0:
-                    continue
-                currency = "USD" if usd and usd > 0 else "ARS"
-                estimated = any(str(v).strip().casefold() in ("true", "1", "si", "sí", "estimativo", "estimada")
-                                for k, v in row.items() if any(t in norm_key(k) for t in ("estim", "estimate")))
-                quality = "pizarra estimativa" if estimated else "pizarra observada"
-                source = "ArgenFields · Cámara Arbitral de Cereales de Rosario"
-                if merge_obs(item, {"date": d.isoformat(), "price": price, "source": source,
-                                    "quality": quality, "currency": currency}):
-                    added += 1
-            # Keep headline price on the most recent valid imported observation only when
-            # the existing headline is older or the CSV has a newer observation.
-            valid = [o for o in item.get("observations", [])
-                     if o.get("source", "").startswith("ArgenFields · Cámara Arbitral")
-                     and parse_date(o.get("date")) and num(o.get("price"))]
+                d = parse_date(row.get(date_col))
+                if not d or d < date(2020,1,1) or d > TODAY: continue
+                chosen = None; currency = None
+                for col in price_cols:
+                    key = nk(col)
+                    if any(x in key for x in ("usd","dolar")): chosen, currency = col, "USD"; break
+                    if any(x in key for x in ("ars","peso")) and chosen is None: chosen, currency = col, "ARS"
+                if chosen is None and len(price_cols) == 1 and currency_col:
+                    chosen = price_cols[0]
+                    cv = nk(row.get(currency_col))
+                    currency = "USD" if cv in ("usd","dolar","dolares","usdt") else ("ARS" if cv in ("ars","peso","pesos","arg") else None)
+                if chosen is None or currency is None: raise ValueError(f"Moneda ambigua; columnas={reader.fieldnames}")
+                price = num_argentine_thousands(row.get(chosen))
+                if not price or price <= 0: continue
+                raw_unit = nk(row.get(unit_col)) if unit_col else ""
+                unit = f"{currency}/t"
+                if raw_unit:
+                    if raw_unit in ("tn","ton","tonelada","toneladas","t","tns"): unit = f"{currency}/t"
+                    elif raw_unit in ("kg","kilogramo","kilogramos"): unit = f"{currency}/kg"
+                    else: raise ValueError(f"Unidad no reconocida: {row.get(unit_col)}")
+                elif item.get("unit") not in ("USD/t","ARS/t"): raise ValueError("Unidad no identificable con certeza")
+                quality = "pizarra observada"
+                for k,v in row.items():
+                    if any(x in nk(k) for x in ("estim","calidad","quality")) and nk(v) in ("estimativo","estimada","estimado","estimate","estimated"): quality = "pizarra estimativa"
+                if merge_obs(item, {"date":d.isoformat(),"price":price,"source":"ArgenFields · Cámara Arbitral de Cereales de Rosario","quality":quality,"currency":currency,"unit":unit}): added += 1
+            valid = [o for o in item.get("observations",[]) if o.get("source","").startswith("ArgenFields · Cámara Arbitral") and o.get("currency") in ("ARS","USD") and o.get("unit") in ("ARS/t","USD/t") and num(o.get("price"))]
             if valid:
-                latest = max(valid, key=lambda o: o["date"])
-                old_date = parse_date(item.get("date"))
-                if old_date is None or parse_date(latest["date"]) >= old_date:
-                    item.update({"price": latest["price"], "date": latest["date"],
-                                 "source": "ArgenFields · Cámara Arbitral de Cereales de Rosario",
-                                 "source_url": url, "quality": latest.get("quality", "pizarra observada"),
-                                 "currency": latest.get("currency", "ARS"), "unit": "ARS/t" if latest.get("currency")=="ARS" else "USD/t",
-                                 "source_feed": "argenfields-rosario-csv"})
+                latest = max(valid,key=lambda o:o["date"])
+                if parse_date(item.get("date")) is None or latest["date"] >= item["date"]:
+                    item.update({"price":latest["price"],"date":latest["date"],"source":"ArgenFields · Cámara Arbitral de Cereales de Rosario","source_url":url,"quality":latest.get("quality"),"currency":latest["currency"],"unit":latest["unit"],"source_feed":"argenfields-rosario-csv"})
             total += added
-            update_status(status, f"{name} · histórico Rosario CSV", True,
-                          f"CSV revisado: {len(rows)} filas; {added} observaciones nuevas desde 2020", url, added, warning=(added == 0))
+            update_status(status,f"{name} · histórico Rosario CSV",True,f"CSV revisado: {len(rows)} filas; {added} observaciones nuevas/normalizadas desde 2020",url,added,warning=(added==0))
         except Exception as exc:
-            update_status(status, f"{name} · histórico Rosario CSV", False,
-                          f"No se importó el CSV; se preservan los datos existentes: {exc}", url)
+            update_status(status,f"{name} · histórico Rosario CSV",False,f"Importación detenida para evitar inferencias de moneda/unidad: {exc}",url)
     return total
 
 def update_soja_monthly_history(data: dict, status: dict) -> int:
