@@ -1295,7 +1295,7 @@ def update_rosario_historical_csv(data: dict, status: dict) -> int:
             if not date_col: raise ValueError(f"No se identifica columna de fecha: {reader.fieldnames}")
             currency_col = next((h for k,h in headers.items() if k in ("moneda","currency","divisa")), None)
             unit_col = next((h for k,h in headers.items() if k in ("unidad","unit","unidadmedida")), None)
-            price_cols = [h for k,h in headers.items() if any(x in k for x in ("precio","price","cotizacion","valor")) and not any(x in k for x in ("fecha","variacion","diferencia"))]
+            price_cols = [h for k,h in headers.items() if any(x in k for x in ("precio","price","cotizacion","valor","pesosportonelada","dolaresportonelada")) and not any(x in k for x in ("fecha","variacion","diferencia"))]
             if not price_cols: raise ValueError(f"No se identifica columna de precio: {reader.fieldnames}")
             rows = list(reader)
             if not rows: raise ValueError("CSV sin observaciones")
@@ -1306,8 +1306,8 @@ def update_rosario_historical_csv(data: dict, status: dict) -> int:
                 chosen = None; currency = None
                 for col in price_cols:
                     key = nk(col)
-                    if any(x in key for x in ("usd","dolar")): chosen, currency = col, "USD"; break
-                    if any(x in key for x in ("ars","peso")) and chosen is None: chosen, currency = col, "ARS"
+                    if any(x in key for x in ("usd","dolar","dolares")): chosen, currency = col, "USD"; break
+                    if any(x in key for x in ("ars","peso","pesos")) and chosen is None: chosen, currency = col, "ARS"
                 if chosen is None and len(price_cols) == 1 and currency_col:
                     chosen = price_cols[0]
                     cv = nk(row.get(currency_col))
@@ -1324,7 +1324,7 @@ def update_rosario_historical_csv(data: dict, status: dict) -> int:
                 elif item.get("unit") not in ("USD/t","ARS/t"): raise ValueError("Unidad no identificable con certeza")
                 quality = "pizarra observada"
                 for k,v in row.items():
-                    if any(x in nk(k) for x in ("estim","calidad","quality")) and nk(v) in ("estimativo","estimada","estimado","estimate","estimated"): quality = "pizarra estimativa"
+                    if any(x in nk(k) for x in ("estim","calidad","quality")) and nk(v) in ("estimativo","estimativa","estimada","estimado","estimate","estimated","si","true","1"): quality = "pizarra estimativa"
                 if merge_obs(item, {"date":d.isoformat(),"price":price,"source":"ArgenFields · Cámara Arbitral de Cereales de Rosario","quality":quality,"currency":currency,"unit":unit}): added += 1
             valid = [o for o in item.get("observations",[]) if o.get("source","").startswith("ArgenFields · Cámara Arbitral") and o.get("currency") in ("ARS","USD") and o.get("unit") in ("ARS/t","USD/t") and num(o.get("price"))]
             if valid:
