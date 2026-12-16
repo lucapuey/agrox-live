@@ -1264,6 +1264,90 @@ def save_atomic(data: dict):
 
 
 
+def update_rosario_historical_csv(data: dict, status: dict) -> int:
+    """Backfill and refresh daily Rosario board prices from public ArgenFields CSV exports.
+    The source attributes the prices to the Rosario Arbitration Chamber. Values are
+    imported as published; estimated/no-quote records retain their source flag when present.
+    """
+    import csv
+    from io import StringIO
+    base = "https://www.argenfields.com/datos/pizarra"
+    products = {
+        "soja": "Soja", "maiz": "Maíz", "trigo": "Trigo",
+        "girasol": "Girasol", "sorgo": "Sorgo",
+    }
+    total = 0
+    for slug, name in products.items():
+        url = f"{base}/{slug}.csv"
+        item = item_by_name(data.get("items", []), name)
+        if item is None:
+            continue
+        try:
+            response = SESSION.get(url, timeout=TIMEOUT)
+            response.raise_for_status()
+            text = response.content.decode("utf-8-sig", errors="replace")
+            reader = csv.DictReader(StringIO(text))
+            if not reader.fieldnames:
+                raise ValueError("CSV sin encabezados")
+            def norm_key(k):
+                import unicodedata
+                raw = unicodedata.normalize("NFKD", str(k or "")).encode("ascii", "ignore").decode().casefold()
+                return re.sub(r"[^a-z0-9]+", "", raw)
+            rows = list(reader)
+            if not rows:
+                raise ValueError("CSV sin observaciones")
+            added = 0
+            for row in rows:
+                cells = {norm_key(k): v for k, v in row.items()}
+                d = None
+                for key in ("fecha", "date", "fechaoperacion", "fechamercado", "periodo"):
+                    if key in cells:
+                        d = parse_date(cells[key]);
+                        if d: break
+                if not d or d < date(2020, 1, 1) or d > TODAY:
+                    continue
+                ars = None; usd = None
+                for key, value in cells.items():
+                    if any(token in key for token in ("ars", "pesos", "precioars", "pesoston")):
+                        ars = num_argentine_thousands(value)
+                        if ars and ars > 0: break
+                for key, value in cells.items():
+                    if any(token in key for token in ("usd", "dolar", "dolares")):
+                        usd = num_argentine_thousands(value)
+                        if usd and usd > 0: break
+                price = usd if usd and usd > 0 else ars
+                if not price or price <= 0:
+                    continue
+                currency = "USD" if usd and usd > 0 else "ARS"
+                estimated = any(str(v).strip().casefold() in ("true", "1", "si", "sí", "estimativo", "estimada")
+                                for k, v in row.items() if any(t in norm_key(k) for t in ("estim", "estimate")))
+                quality = "pizarra estimativa" if estimated else "pizarra observada"
+                source = "ArgenFields · Cámara Arbitral de Cereales de Rosario"
+                if merge_obs(item, {"date": d.isoformat(), "price": price, "source": source,
+                                    "quality": quality, "currency": currency}):
+                    added += 1
+            # Keep headline price on the most recent valid imported observation only when
+            # the existing headline is older or the CSV has a newer observation.
+            valid = [o for o in item.get("observations", [])
+                     if o.get("source", "").startswith("ArgenFields · Cámara Arbitral")
+                     and parse_date(o.get("date")) and num(o.get("price"))]
+            if valid:
+                latest = max(valid, key=lambda o: o["date"])
+                old_date = parse_date(item.get("date"))
+                if old_date is None or parse_date(latest["date"]) >= old_date:
+                    item.update({"price": latest["price"], "date": latest["date"],
+                                 "source": "ArgenFields · Cámara Arbitral de Cereales de Rosario",
+                                 "source_url": url, "quality": latest.get("quality", "pizarra observada"),
+                                 "currency": latest.get("currency", "ARS"), "unit": "ARS/t" if latest.get("currency")=="ARS" else "USD/t",
+                                 "source_feed": "argenfields-rosario-csv"})
+            total += added
+            update_status(status, f"{name} · histórico Rosario CSV", True,
+                          f"CSV revisado: {len(rows)} filas; {added} observaciones nuevas desde 2020", url, added, warning=(added == 0))
+        except Exception as exc:
+            update_status(status, f"{name} · histórico Rosario CSV", False,
+                          f"No se importó el CSV; se preservan los datos existentes: {exc}", url)
+    return total
+
 def update_soja_monthly_history(data: dict, status: dict) -> int:
     """Append completed monthly soybean averages from the daily Rosario pizarra history.
 
@@ -1357,6 +1441,7 @@ def main() -> int:
     # If BCRA failed but the API includes a grain-specific exchange quote, that is a last-resort daily proxy.
     # 2) Grains and other public feeds.
     update_grains(data,status,fx_current)
+    update_rosario_historical_csv(data,status)
     update_soja_monthly_history(data,status)
     update_milk_from_granos_indicators(data,status,fx_current)
     update_agromove_livestock(data,status,data.get("macro",{}).get("fx_history",[]))
