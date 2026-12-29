@@ -1,167 +1,167 @@
 {
   "schema_version": 1,
   "project": "AGROX",
-  "updated_at": "2026-12-28T18:30:49-03:00",
-  "last_checked_at": "2026-12-28T21:30:03+00:00",
+  "updated_at": "2026-12-29T15:50:34-03:00",
+  "last_checked_at": "2026-12-29T18:50:19+00:00",
   "update_timezone": "America/Argentina/Buenos_Aires",
   "sources_status": {
     "Dólar oficial": {
       "status": "ok",
-      "checked_at": "2026-12-28T21:30:03+00:00",
-      "message": "Cotización diaria; 5838 registros históricos recibidos",
+      "checked_at": "2026-12-29T18:50:19+00:00",
+      "message": "Cotización diaria; 5839 registros históricos recibidos",
       "url": "https://api.argentinadatos.com/v1/cotizaciones/dolares/oficial",
-      "records_updated": 5838
+      "records_updated": 5839
     },
     "Dólar MEP": {
       "status": "ok",
-      "checked_at": "2026-12-28T21:30:03+00:00",
-      "message": "Cotización diaria; 2982 registros históricos recibidos",
+      "checked_at": "2026-12-29T18:50:19+00:00",
+      "message": "Cotización diaria; 2983 registros históricos recibidos",
       "url": "https://api.argentinadatos.com/v1/cotizaciones/dolares/bolsa",
-      "records_updated": 2982
+      "records_updated": 2983
     },
     "BCRA A3500": {
       "status": "ok",
-      "checked_at": "2026-12-28T21:30:03+00:00",
+      "checked_at": "2026-12-29T18:50:19+00:00",
       "message": "Serie oficial cargada (526 observaciones)",
       "url": "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/REF",
       "records_updated": 526
     },
     "Granos · pizarra actual": {
       "status": "ok",
-      "checked_at": "2026-12-28T21:30:03+00:00",
-      "message": "Cotización para 2026-12-23 cargada",
+      "checked_at": "2026-12-29T18:50:19+00:00",
+      "message": "Cotización para 2026-12-28 cargada",
       "url": "https://granosar.lfcaucino.workers.dev/api/v1/pizarra",
       "records_updated": 5
     },
     "Leche · indicador sectorial": {
       "status": "partial",
-      "checked_at": "2026-12-28T21:30:03+00:00",
+      "checked_at": "2026-12-29T18:50:19+00:00",
       "message": "Fallback de página usado porque /indicadores falló (La respuesta no asocia una fecha de observación al precio de leche; se conserva el dato anterior); SIGLeA 2026-10 convertido a USD/L",
       "url": "https://granos.ar/",
       "records_updated": 1
     },
     "Hacienda · AgroMove/PampaIA": {
       "status": "partial",
-      "checked_at": "2026-12-28T21:30:03+00:00",
+      "checked_at": "2026-12-29T18:50:19+00:00",
       "message": "Se actualizaron 2/3 categorías con fecha y unidad compatibles; Ternero: 403 Client Error: Forbidden for url: https://pampaia.ar/agrodata/invernada",
       "url": "https://agromove.com.ar/cotizaciones/novillo",
       "records_updated": 2
     },
     "Campo Argento · insumos": {
       "status": "partial",
-      "checked_at": "2026-12-28T21:30:03+00:00",
+      "checked_at": "2026-12-29T18:50:19+00:00",
       "message": "Listado inspeccionado; 3 precios actualizados. Los proxies agregan formulaciones distintas.",
       "url": "https://campoargento.com/precios",
       "records_updated": 3
     },
     "Petróleo · Brent spot": {
       "status": "error",
-      "checked_at": "2026-12-28T21:30:03+00:00",
+      "checked_at": "2026-12-29T18:50:19+00:00",
       "message": "Se conserva el último dato: 403 Client Error: Forbidden for url: https://www.eia.gov/dnav/pet/hist/RBRTEd.htm",
       "url": "https://www.eia.gov/dnav/pet/hist/RBRTEd.htm",
       "records_updated": 0
     },
     "Gas Oil · Surtidores": {
       "status": "ok",
-      "checked_at": "2026-12-28T21:30:03+00:00",
+      "checked_at": "2026-12-29T18:50:19+00:00",
       "message": "Serie mensual YPF CABA cargada (108 meses); última observación 2026-12-01",
       "url": "https://surtidores.com.ar/precios/",
       "records_updated": 108
     },
     "Maquinaria · RNM Maquinac": {
       "status": "error",
-      "checked_at": "2026-12-28T21:30:03+00:00",
-      "message": "Se conserva el último precio: RNM current price was found but the previous-year comparable was not; preserving previous item",
+      "checked_at": "2026-12-29T18:50:19+00:00",
+      "message": "Se conserva el último precio: No se pudo extraer el promedio RNM en USD/equipo",
       "url": "https://maquinac.com/estadistica/rnm-precios-dolares/",
       "records_updated": 0
     },
     "Cerdo · AgroMove/SIO Porcino": {
       "status": "partial",
-      "checked_at": "2026-12-28T21:30:03+00:00",
+      "checked_at": "2026-12-29T18:50:19+00:00",
       "message": "Capón general actualizado al 2026-12-02; convertido a USD/kg con tipo de cambio de referencia",
       "url": "https://agromove.com.ar/cotizaciones/capon-porcino",
       "records_updated": 1
     },
     "Tierra · PampaIA arrendamientos": {
       "status": "error",
-      "checked_at": "2026-12-28T21:30:03+00:00",
+      "checked_at": "2026-12-29T18:50:19+00:00",
       "message": "Se conserva último dato: 403 Client Error: Forbidden for url: https://pampaia.ar/agrodata/arrendamientos",
       "url": "https://pampaia.ar/agrodata/arrendamientos",
       "records_updated": 0
     },
     "Logística · flete CATAC/Granos.ar": {
       "status": "partial",
-      "checked_at": "2026-12-28T21:30:03+00:00",
+      "checked_at": "2026-12-29T18:50:19+00:00",
       "message": "ARS 37,500/t convertidos a USD/t con TC actual; cuadro subyacente Abril 2026",
       "url": "https://granos.ar/",
       "records_updated": 1
     },
     "Maní · BCCBA": {
       "status": "error",
-      "checked_at": "2026-12-28T21:30:03+00:00",
-      "message": "No se sustituyó el valor: HTTPSConnectionPool(host='www.bccba.org.ar', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.bccba.org.ar', port=443) at 0x7ff97453e420>, 'Connection to www.bccba.org.ar timed out. (connect timeout=25)'))",
+      "checked_at": "2026-12-29T18:50:19+00:00",
+      "message": "No se sustituyó el valor: No se encontró una cotización fechada y expresada en USD/t en la página",
       "url": "https://www.bccba.org.ar/",
       "records_updated": 0
     },
     "World Bank · benchmarks mensuales": {
       "status": "partial",
-      "checked_at": "2026-12-28T21:30:03+00:00",
+      "checked_at": "2026-12-29T18:50:19+00:00",
       "message": "Benchmarks cargados para 6 productos; precios locales no sobrescritos",
       "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
       "records_updated": 6
     },
     "Granos · histórico": {
       "status": "ok",
-      "checked_at": "2026-12-28T21:30:03+00:00",
+      "checked_at": "2026-12-29T18:50:19+00:00",
       "message": "Serie histórica integrada; 1824 nuevas observaciones",
       "url": "https://granosar.lfcaucino.workers.dev/api/v1/pizarra/historico",
       "records_updated": 1824
     },
     "Soja · histórico mensual desde 2020": {
       "status": "partial",
-      "checked_at": "2026-12-28T21:30:03+00:00",
+      "checked_at": "2026-12-29T18:50:19+00:00",
       "message": "Histórico mensual revisado; 0 meses nuevos/completados. Los meses originales se preservan.",
       "url": "https://granosar.lfcaucino.workers.dev/api/v1/pizarra/historico",
       "records_updated": 0
     },
     "Soja · histórico Rosario CSV": {
       "status": "ok",
-      "checked_at": "2026-12-28T21:30:03+00:00",
-      "message": "CSV revisado: 5794 filas; 364 observaciones nuevas/normalizadas desde 2020",
+      "checked_at": "2026-12-29T18:50:19+00:00",
+      "message": "CSV revisado: 5795 filas; 364 observaciones nuevas/normalizadas desde 2020",
       "url": "https://www.argenfields.com/datos/pizarra/soja.csv",
       "records_updated": 364
     },
     "Maíz · histórico Rosario CSV": {
       "status": "ok",
-      "checked_at": "2026-12-28T21:30:03+00:00",
-      "message": "CSV revisado: 5775 filas; 365 observaciones nuevas/normalizadas desde 2020",
+      "checked_at": "2026-12-29T18:50:19+00:00",
+      "message": "CSV revisado: 5776 filas; 365 observaciones nuevas/normalizadas desde 2020",
       "url": "https://www.argenfields.com/datos/pizarra/maiz.csv",
       "records_updated": 365
     },
     "Trigo · histórico Rosario CSV": {
       "status": "ok",
-      "checked_at": "2026-12-28T21:30:03+00:00",
-      "message": "CSV revisado: 5433 filas; 365 observaciones nuevas/normalizadas desde 2020",
+      "checked_at": "2026-12-29T18:50:19+00:00",
+      "message": "CSV revisado: 5434 filas; 365 observaciones nuevas/normalizadas desde 2020",
       "url": "https://www.argenfields.com/datos/pizarra/trigo.csv",
       "records_updated": 365
     },
     "Girasol · histórico Rosario CSV": {
       "status": "ok",
-      "checked_at": "2026-12-28T21:30:03+00:00",
-      "message": "CSV revisado: 5519 filas; 365 observaciones nuevas/normalizadas desde 2020",
+      "checked_at": "2026-12-29T18:50:19+00:00",
+      "message": "CSV revisado: 5520 filas; 365 observaciones nuevas/normalizadas desde 2020",
       "url": "https://www.argenfields.com/datos/pizarra/girasol.csv",
       "records_updated": 365
     },
     "Sorgo · histórico Rosario CSV": {
       "status": "ok",
-      "checked_at": "2026-12-28T21:30:03+00:00",
-      "message": "CSV revisado: 5226 filas; 365 observaciones nuevas/normalizadas desde 2020",
+      "checked_at": "2026-12-29T18:50:19+00:00",
+      "message": "CSV revisado: 5227 filas; 365 observaciones nuevas/normalizadas desde 2020",
       "url": "https://www.argenfields.com/datos/pizarra/sorgo.csv",
       "records_updated": 365
     },
     "Granos · normalización moneda/unidad": {
       "status": "ok",
-      "checked_at": "2026-12-28T21:30:03+00:00",
+      "checked_at": "2026-12-29T18:50:19+00:00",
       "message": "0 observaciones normalizadas a USD/t; sin conversión de precios",
       "url": "data/prices.json",
       "records_updated": 0
@@ -3605,12 +3605,12 @@
       "name": "Soja",
       "cat": "Granos",
       "unit": "USD/t",
-      "price": 361.11,
-      "ars": 585000.0,
-      "annual": 18.24,
-      "deval": 12.32,
+      "price": 357.8,
+      "ars": 580000.0,
+      "annual": 16.56,
+      "deval": 12.03,
       "quality": "pizarra observada",
-      "date": "2026-12-23",
+      "date": "2026-12-28",
       "source": "ArgenFields · Cámara Arbitral de Cereales de Rosario",
       "source_url": "https://www.argenfields.com/datos/pizarra/soja.csv",
       "hist": [
@@ -3637,7 +3637,7 @@
         559000.0,
         544000.0,
         570000.0,
-        585000.0
+        580000.0
       ],
       "histLabels": [
         "Jan-25",
@@ -3665,9 +3665,9 @@
         "Nov-26",
         "Dec-26"
       ],
-      "real": 5.27,
+      "real": 4.04,
       "variationQuality": "observed",
-      "variationPeriod": "2025-12-23 → 2026-12-23",
+      "variationPeriod": "2025-12-29 → 2026-12-28",
       "variationMethod": "Calculado automáticamente con dos observaciones comparables de aproximadamente 12 meses. Para precios USD/unidad, la variación nominal es el equivalente ARS; la variación real descuenta la variación del tipo de cambio del mismo período.",
       "variationSourceUrl": "https://www.argenfields.com/datos/pizarra/soja.csv",
       "observations": [
@@ -20590,11 +20590,21 @@
           "unit": "USD/t",
           "source": "ArgenFields · Cámara Arbitral de Cereales de Rosario",
           "quality": "pizarra observada"
+        },
+        {
+          "date": "2026-12-28",
+          "price": 357.8,
+          "ars": null,
+          "fx": null,
+          "currency": "USD",
+          "unit": "USD/t",
+          "source": "ArgenFields · Cámara Arbitral de Cereales de Rosario",
+          "quality": "pizarra observada"
         }
       ],
       "update_mode": "scheduled_source",
       "refresh_status": "ok",
-      "refresh_note": "Cotización para 2026-12-23 cargada",
+      "refresh_note": "Cotización para 2026-12-28 cargada",
       "source_feed": "argenfields-rosario-csv",
       "benchmark_history": [
         {
@@ -25425,7 +25435,7 @@
         "quality": "benchmark mensual internacional",
         "annual_pct": 19.53
       },
-      "last_checked_at": "2026-12-28T21:30:03+00:00",
+      "last_checked_at": "2026-12-29T18:50:19+00:00",
       "currency": "USD"
     },
     {
@@ -25434,12 +25444,12 @@
       "name": "Maíz",
       "cat": "Granos",
       "unit": "USD/t",
-      "price": 180.0,
-      "ars": 291600.0,
-      "annual": 5.37,
-      "deval": 12.32,
-      "quality": "pizarra estimativa",
-      "date": "2026-12-23",
+      "price": 177.05,
+      "ars": 287000.0,
+      "annual": 1.72,
+      "deval": 12.03,
+      "quality": "pizarra observada",
+      "date": "2026-12-28",
       "source": "ArgenFields · Cámara Arbitral de Cereales de Rosario",
       "source_url": "https://www.argenfields.com/datos/pizarra/maiz.csv",
       "hist": [
@@ -25466,7 +25476,7 @@
         291000.0,
         273300.0,
         272200.0,
-        291600.0
+        287000.0
       ],
       "histLabels": [
         "Jan-25",
@@ -25494,9 +25504,9 @@
         "Nov-26",
         "Dec-26"
       ],
-      "real": -6.19,
+      "real": -9.21,
       "variationQuality": "observed",
-      "variationPeriod": "2025-12-23 → 2026-12-23",
+      "variationPeriod": "2025-12-29 → 2026-12-28",
       "variationMethod": "Calculado automáticamente con dos observaciones comparables de aproximadamente 12 meses. Para precios USD/unidad, la variación nominal es el equivalente ARS; la variación real descuenta la variación del tipo de cambio del mismo período.",
       "variationSourceUrl": "https://www.argenfields.com/datos/pizarra/maiz.csv",
       "observations": [
@@ -42419,11 +42429,21 @@
           "unit": "USD/t",
           "source": "ArgenFields · Cámara Arbitral de Cereales de Rosario",
           "quality": "pizarra estimativa"
+        },
+        {
+          "date": "2026-12-28",
+          "price": 177.05,
+          "ars": null,
+          "fx": null,
+          "currency": "USD",
+          "unit": "USD/t",
+          "source": "ArgenFields · Cámara Arbitral de Cereales de Rosario",
+          "quality": "pizarra observada"
         }
       ],
       "update_mode": "scheduled_source",
       "refresh_status": "ok",
-      "refresh_note": "Cotización para 2026-12-23 cargada",
+      "refresh_note": "Cotización para 2026-12-28 cargada",
       "source_feed": "argenfields-rosario-csv",
       "benchmark_history": [
         {
@@ -47254,7 +47274,7 @@
         "quality": "benchmark mensual internacional",
         "annual_pct": 3.57
       },
-      "last_checked_at": "2026-12-28T21:30:03+00:00",
+      "last_checked_at": "2026-12-29T18:50:19+00:00",
       "currency": "USD"
     },
     {
@@ -47263,12 +47283,12 @@
       "name": "Trigo",
       "cat": "Granos",
       "unit": "USD/t",
-      "price": 205.0,
-      "ars": 332100.0,
-      "annual": 28.01,
-      "deval": 12.32,
+      "price": 205.06,
+      "ars": 332400.0,
+      "annual": 27.63,
+      "deval": 12.03,
       "quality": "pizarra observada",
-      "date": "2026-12-23",
+      "date": "2026-12-28",
       "source": "ArgenFields · Cámara Arbitral de Cereales de Rosario",
       "source_url": "https://www.argenfields.com/datos/pizarra/trigo.csv",
       "hist": [
@@ -47295,7 +47315,7 @@
         333000.0,
         312500.0,
         291390.0,
-        332100.0
+        332400.0
       ],
       "histLabels": [
         "Jan-25",
@@ -47323,9 +47343,9 @@
         "Nov-26",
         "Dec-26"
       ],
-      "real": 13.96,
+      "real": 13.92,
       "variationQuality": "observed",
-      "variationPeriod": "2025-12-23 → 2026-12-23",
+      "variationPeriod": "2025-12-29 → 2026-12-28",
       "variationMethod": "Calculado automáticamente con dos observaciones comparables de aproximadamente 12 meses. Para precios USD/unidad, la variación nominal es el equivalente ARS; la variación real descuenta la variación del tipo de cambio del mismo período.",
       "variationSourceUrl": "https://www.argenfields.com/datos/pizarra/trigo.csv",
       "observations": [
@@ -64258,11 +64278,21 @@
           "unit": "USD/t",
           "source": "ArgenFields · Cámara Arbitral de Cereales de Rosario",
           "quality": "pizarra observada"
+        },
+        {
+          "date": "2026-12-28",
+          "price": 205.06,
+          "ars": null,
+          "fx": null,
+          "currency": "USD",
+          "unit": "USD/t",
+          "source": "ArgenFields · Cámara Arbitral de Cereales de Rosario",
+          "quality": "pizarra observada"
         }
       ],
       "update_mode": "scheduled_source",
       "refresh_status": "ok",
-      "refresh_note": "Cotización para 2026-12-23 cargada",
+      "refresh_note": "Cotización para 2026-12-28 cargada",
       "source_feed": "argenfields-rosario-csv",
       "benchmark_history": [
         {
@@ -67725,7 +67755,7 @@
         "quality": "benchmark mensual internacional",
         "annual_pct": 9.97
       },
-      "last_checked_at": "2026-12-28T21:30:03+00:00",
+      "last_checked_at": "2026-12-29T18:50:19+00:00",
       "currency": "USD"
     },
     {
@@ -67734,12 +67764,12 @@
       "name": "Girasol",
       "cat": "Granos",
       "unit": "USD/t",
-      "price": 375.0,
-      "ars": 607500.0,
-      "annual": 25.84,
-      "deval": 12.32,
+      "price": 375.02,
+      "ars": 607900.0,
+      "annual": 25.42,
+      "deval": 12.03,
       "quality": "pizarra estimativa",
-      "date": "2026-12-23",
+      "date": "2026-12-28",
       "source": "ArgenFields · Cámara Arbitral de Cereales de Rosario",
       "source_url": "https://www.argenfields.com/datos/pizarra/girasol.csv",
       "hist": [
@@ -67766,7 +67796,7 @@
         761540.0,
         808250.0,
         728460.0,
-        607500.0
+        607900.0
       ],
       "histLabels": [
         "Jan-25",
@@ -67794,9 +67824,9 @@
         "Nov-26",
         "Dec-26"
       ],
-      "real": 12.03,
+      "real": 11.95,
       "variationQuality": "observed",
-      "variationPeriod": "2025-12-23 → 2026-12-23",
+      "variationPeriod": "2025-12-29 → 2026-12-28",
       "variationMethod": "Calculado automáticamente con dos observaciones comparables de aproximadamente 12 meses. Para precios USD/unidad, la variación nominal es el equivalente ARS; la variación real descuenta la variación del tipo de cambio del mismo período.",
       "variationSourceUrl": "https://www.argenfields.com/datos/pizarra/girasol.csv",
       "observations": [
@@ -84729,13 +84759,23 @@
           "unit": "USD/t",
           "source": "ArgenFields · Cámara Arbitral de Cereales de Rosario",
           "quality": "pizarra estimativa"
+        },
+        {
+          "date": "2026-12-28",
+          "price": 375.02,
+          "ars": null,
+          "fx": null,
+          "currency": "USD",
+          "unit": "USD/t",
+          "source": "ArgenFields · Cámara Arbitral de Cereales de Rosario",
+          "quality": "pizarra estimativa"
         }
       ],
       "update_mode": "scheduled_source",
       "refresh_status": "ok",
-      "refresh_note": "Cotización para 2026-12-23 cargada",
+      "refresh_note": "Cotización para 2026-12-28 cargada",
       "source_feed": "argenfields-rosario-csv",
-      "last_checked_at": "2026-12-28T21:30:03+00:00",
+      "last_checked_at": "2026-12-29T18:50:19+00:00",
       "currency": "USD"
     },
     {
@@ -84744,12 +84784,12 @@
       "name": "Carne vacuna",
       "cat": "Ganadería",
       "unit": "USD/kg vivo",
-      "price": 1.421538,
-      "ars": 2316.0,
+      "price": 1.87117,
+      "ars": 3050.0,
       "annual": 23.46,
       "deval": 6.19,
       "quality": "Proxy: precio de vaca en pie del MAG Cañuelas; no es carne al gancho",
-      "date": "2026-12-23",
+      "date": "2026-12-28",
       "source": "AgroMove · Mercado Agroganadero de Cañuelas",
       "source_url": "https://agromove.com.ar/cotizaciones/vaca",
       "hist": [
@@ -85005,13 +85045,23 @@
           "unit": "USD/kg vivo",
           "source": "AgroMove · MAG Cañuelas",
           "quality": "proxy"
+        },
+        {
+          "date": "2026-12-28",
+          "price": 1.871170236000579,
+          "ars": 3050.0,
+          "fx": 1629.996,
+          "currency": null,
+          "unit": "USD/kg vivo",
+          "source": "AgroMove · MAG Cañuelas",
+          "quality": "proxy"
         }
       ],
       "update_mode": "scheduled_source",
       "refresh_status": "partial",
       "refresh_note": "Se actualizaron 2/3 categorías con fecha y unidad compatibles; Ternero: 403 Client Error: Forbidden for url: https://pampaia.ar/agrodata/invernada",
       "source_feed": "agromove-livestock",
-      "last_checked_at": "2026-12-28T21:30:03+00:00"
+      "last_checked_at": "2026-12-29T18:50:19+00:00"
     },
     {
       "id": 6,
@@ -85060,7 +85110,7 @@
       "refresh_status": "partial",
       "refresh_note": "Se actualizaron 2/3 categorías con fecha y unidad compatibles; Ternero: 403 Client Error: Forbidden for url: https://pampaia.ar/agrodata/invernada",
       "source_feed": "pampaia-invernada",
-      "last_checked_at": "2026-12-28T21:30:03+00:00"
+      "last_checked_at": "2026-12-29T18:50:19+00:00"
     },
     {
       "id": 7,
@@ -85068,12 +85118,12 @@
       "name": "Novillo",
       "cat": "Ganadería",
       "unit": "USD/kg vivo",
-      "price": 2.489534,
-      "ars": 4056.0,
+      "price": 2.699393,
+      "ars": 4400.0,
       "annual": 23.46,
       "deval": 6.19,
       "quality": "Observado: promedio ponderado de novillo en pie, MAG Cañuelas",
-      "date": "2026-12-23",
+      "date": "2026-12-28",
       "source": "AgroMove · Mercado Agroganadero de Cañuelas",
       "source_url": "https://agromove.com.ar/cotizaciones/novillo",
       "hist": [
@@ -85341,13 +85391,23 @@
           "unit": "USD/kg vivo",
           "source": "AgroMove · MAG Cañuelas",
           "quality": "observed"
+        },
+        {
+          "date": "2026-12-28",
+          "price": 2.6993931273450977,
+          "ars": 4400.0,
+          "fx": 1629.996,
+          "currency": null,
+          "unit": "USD/kg vivo",
+          "source": "AgroMove · MAG Cañuelas",
+          "quality": "observed"
         }
       ],
       "update_mode": "scheduled_source",
       "refresh_status": "partial",
       "refresh_note": "Se actualizaron 2/3 categorías con fecha y unidad compatibles; Ternero: 403 Client Error: Forbidden for url: https://pampaia.ar/agrodata/invernada",
       "source_feed": "agromove-livestock",
-      "last_checked_at": "2026-12-28T21:30:03+00:00"
+      "last_checked_at": "2026-12-29T18:50:19+00:00"
     },
     {
       "id": 8,
@@ -85404,7 +85464,7 @@
       "refresh_status": "partial",
       "refresh_note": "Fallback de página usado porque /indicadores falló (La respuesta no asocia una fecha de observación al precio de leche; se conserva el dato anterior); SIGLeA 2026-10 convertido a USD/L",
       "source_feed": "granosar/indicadores",
-      "last_checked_at": "2026-12-28T21:30:03+00:00"
+      "last_checked_at": "2026-12-29T18:50:19+00:00"
     },
     {
       "id": 9,
@@ -85417,7 +85477,7 @@
       "annual": 12.2,
       "deval": 12.2,
       "quality": "Cotización histórica diaria · fuente secundaria",
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "source": "ArgentinaDatos / DolarAPI",
       "source_url": "https://api.argentinadatos.com/v1/cotizaciones/dolares/oficial",
       "hist": [
@@ -85432,20 +85492,10 @@
       ],
       "real": 0.0,
       "variationQuality": "observed",
-      "variationPeriod": "2025-12-27 → 2026-12-27",
+      "variationPeriod": "2025-12-28 → 2026-12-28",
       "variationMethod": "Calculado automáticamente con dos observaciones comparables de aproximadamente 12 meses. Para precios USD/unidad, la variación nominal es el equivalente ARS; la variación real descuenta la variación del tipo de cambio del mismo período.",
       "variationSourceUrl": "https://api.argentinadatos.com/v1/cotizaciones/dolares/oficial",
       "observations": [
-        {
-          "date": "2020-12-19",
-          "price": 88.0,
-          "ars": 88.0,
-          "fx": null,
-          "currency": "ARS per USD",
-          "unit": "ARS/USD",
-          "source": "ArgentinaDatos/DolarAPI",
-          "quality": "market"
-        },
         {
           "date": "2020-12-20",
           "price": 88.0,
@@ -107435,14 +107485,24 @@
           "unit": "ARS/USD",
           "source": "ArgentinaDatos/DolarAPI",
           "quality": "market"
+        },
+        {
+          "date": "2026-12-28",
+          "price": 1655.0,
+          "ars": 1655.0,
+          "fx": null,
+          "currency": "ARS per USD",
+          "unit": "ARS/USD",
+          "source": "ArgentinaDatos/DolarAPI",
+          "quality": "market"
         }
       ],
       "update_mode": "scheduled_source",
       "refresh_status": "ok",
-      "refresh_note": "Cotización diaria; 5838 registros históricos recibidos",
+      "refresh_note": "Cotización diaria; 5839 registros históricos recibidos",
       "source_feed": "argentinadatos",
       "currency": "ARS per USD",
-      "last_checked_at": "2026-12-28T21:30:03+00:00"
+      "last_checked_at": "2026-12-29T18:50:19+00:00"
     },
     {
       "id": 10,
@@ -107450,12 +107510,12 @@
       "name": "Dólar MEP",
       "cat": "Finanzas",
       "unit": "ARS/USD",
-      "price": 1664.79,
-      "ars": 1664.79,
-      "annual": 10.88,
+      "price": 1652.0,
+      "ars": 1652.0,
+      "annual": 10.02,
       "deval": 12.34,
       "quality": "Cotización histórica diaria · fuente secundaria",
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "source": "ArgentinaDatos / DolarAPI",
       "source_url": "https://api.argentinadatos.com/v1/cotizaciones/dolares/bolsa",
       "hist": [
@@ -107466,22 +107526,12 @@
         "27-oct-25",
         "27-oct-26"
       ],
-      "real": -1.3,
+      "real": -2.06,
       "variationQuality": "observed",
-      "variationPeriod": "2025-12-27 → 2026-12-27",
+      "variationPeriod": "2025-12-28 → 2026-12-28",
       "variationMethod": "Calculado automáticamente con dos observaciones comparables de aproximadamente 12 meses. Para precios USD/unidad, la variación nominal es el equivalente ARS; la variación real descuenta la variación del tipo de cambio del mismo período.",
       "variationSourceUrl": "https://api.argentinadatos.com/v1/cotizaciones/dolares/bolsa",
       "observations": [
-        {
-          "date": "2020-12-19",
-          "price": 140.73,
-          "ars": 140.73,
-          "fx": null,
-          "currency": "ARS per USD",
-          "unit": "ARS/USD",
-          "source": "ArgentinaDatos/DolarAPI",
-          "quality": "market"
-        },
         {
           "date": "2020-12-20",
           "price": 140.73,
@@ -129471,14 +129521,24 @@
           "unit": "ARS/USD",
           "source": "ArgentinaDatos/DolarAPI",
           "quality": "market"
+        },
+        {
+          "date": "2026-12-28",
+          "price": 1652.0,
+          "ars": 1652.0,
+          "fx": null,
+          "currency": "ARS per USD",
+          "unit": "ARS/USD",
+          "source": "ArgentinaDatos/DolarAPI",
+          "quality": "market"
         }
       ],
       "update_mode": "scheduled_source",
       "refresh_status": "ok",
-      "refresh_note": "Cotización diaria; 2982 registros históricos recibidos",
+      "refresh_note": "Cotización diaria; 2983 registros históricos recibidos",
       "source_feed": "argentinadatos",
       "currency": "ARS per USD",
-      "last_checked_at": "2026-12-28T21:30:03+00:00"
+      "last_checked_at": "2026-12-29T18:50:19+00:00"
     },
     {
       "id": 11,
@@ -134341,7 +134401,7 @@
         "quality": "benchmark mensual internacional",
         "annual_pct": 42.66
       },
-      "last_checked_at": "2026-12-28T21:30:03+00:00"
+      "last_checked_at": "2026-12-29T18:50:19+00:00"
     },
     {
       "id": 12,
@@ -135500,7 +135560,7 @@
       "refresh_status": "ok",
       "refresh_note": "Serie mensual YPF CABA cargada (108 meses); última observación 2026-12-01",
       "source_feed": "surtidores",
-      "last_checked_at": "2026-12-28T21:30:03+00:00"
+      "last_checked_at": "2026-12-29T18:50:19+00:00"
     },
     {
       "id": 13,
@@ -140618,7 +140678,7 @@
         "quality": "benchmark mensual internacional",
         "annual_pct": -0.24
       },
-      "last_checked_at": "2026-12-28T21:30:03+00:00",
+      "last_checked_at": "2026-12-29T18:50:19+00:00",
       "source_observed_date_known": true
     },
     {
@@ -140908,7 +140968,7 @@
       "refresh_status": "partial",
       "refresh_note": "Listado inspeccionado; 3 precios actualizados. Los proxies agregan formulaciones distintas.",
       "source_feed": "campoargento",
-      "last_checked_at": "2026-12-28T21:30:03+00:00",
+      "last_checked_at": "2026-12-29T18:50:19+00:00",
       "source_observed_date_known": true
     },
     {
@@ -141198,7 +141258,7 @@
       "refresh_status": "partial",
       "refresh_note": "Listado inspeccionado; 3 precios actualizados. Los proxies agregan formulaciones distintas.",
       "source_feed": "campoargento",
-      "last_checked_at": "2026-12-28T21:30:03+00:00",
+      "last_checked_at": "2026-12-29T18:50:19+00:00",
       "source_observed_date_known": true
     },
     {
@@ -146062,7 +146122,7 @@
         "quality": "benchmark mensual internacional",
         "annual_pct": -3.2
       },
-      "last_checked_at": "2026-12-28T21:30:03+00:00"
+      "last_checked_at": "2026-12-29T18:50:19+00:00"
     },
     {
       "id": 17,
@@ -146075,7 +146135,7 @@
       "annual": 24.2,
       "deval": 6.19,
       "quality": "Proxy: mediana de formulaciones listadas por proveedor",
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "source": "Campo Argento / precios de proveedores",
       "source_url": "https://campoargento.com/precios",
       "hist": [
@@ -146585,6 +146645,16 @@
           "unit": "USD/L",
           "source": "Campo Argento / precios de proveedores",
           "quality": "proxy"
+        },
+        {
+          "date": "2026-12-28",
+          "price": 5.5,
+          "ars": null,
+          "fx": null,
+          "currency": null,
+          "unit": "USD/L",
+          "source": "Campo Argento / precios de proveedores",
+          "quality": "proxy"
         }
       ],
       "update_mode": "scheduled_source",
@@ -146592,7 +146662,7 @@
       "refresh_note": "Listado inspeccionado; 3 precios actualizados. Los proxies agregan formulaciones distintas.",
       "source_feed": "campoargento",
       "source_observed_date_known": true,
-      "last_checked_at": "2026-12-28T21:30:03+00:00"
+      "last_checked_at": "2026-12-29T18:50:19+00:00"
     },
     {
       "id": 18,
@@ -146605,7 +146675,7 @@
       "annual": -5.19,
       "deval": 6.19,
       "quality": "Proxy: mediana de formulaciones listadas por proveedor",
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "source": "Campo Argento / precios de proveedores",
       "source_url": "https://campoargento.com/precios",
       "hist": [
@@ -147115,6 +147185,16 @@
           "unit": "USD/L",
           "source": "Campo Argento / precios de proveedores",
           "quality": "proxy"
+        },
+        {
+          "date": "2026-12-28",
+          "price": 5.0,
+          "ars": null,
+          "fx": null,
+          "currency": null,
+          "unit": "USD/L",
+          "source": "Campo Argento / precios de proveedores",
+          "quality": "proxy"
         }
       ],
       "update_mode": "scheduled_source",
@@ -147122,7 +147202,7 @@
       "refresh_note": "Listado inspeccionado; 3 precios actualizados. Los proxies agregan formulaciones distintas.",
       "source_feed": "campoargento",
       "source_observed_date_known": true,
-      "last_checked_at": "2026-12-28T21:30:03+00:00"
+      "last_checked_at": "2026-12-29T18:50:19+00:00"
     },
     {
       "id": 19,
@@ -147420,7 +147500,7 @@
       "refresh_note": "Listado inspeccionado; 3 precios actualizados. Los proxies agregan formulaciones distintas.",
       "source_feed": "campoargento",
       "source_observed_date_known": true,
-      "last_checked_at": "2026-12-28T21:30:03+00:00"
+      "last_checked_at": "2026-12-29T18:50:19+00:00"
     },
     {
       "id": 20,
@@ -147709,7 +147789,7 @@
       "refresh_status": "partial",
       "refresh_note": "Listado inspeccionado; 3 precios actualizados. Los proxies agregan formulaciones distintas.",
       "source_feed": "campoargento",
-      "last_checked_at": "2026-12-28T21:30:03+00:00",
+      "last_checked_at": "2026-12-29T18:50:19+00:00",
       "source_observed_date_known": true
     },
     {
@@ -147742,7 +147822,7 @@
       "refresh_status": "partial",
       "refresh_note": "Listado inspeccionado; 3 precios actualizados. Los proxies agregan formulaciones distintas.",
       "source_feed": "campoargento",
-      "last_checked_at": "2026-12-28T21:30:03+00:00"
+      "last_checked_at": "2026-12-29T18:50:19+00:00"
     },
     {
       "id": 22,
@@ -147774,7 +147854,7 @@
       "refresh_status": "partial",
       "refresh_note": "Listado inspeccionado; 3 precios actualizados. Los proxies agregan formulaciones distintas.",
       "source_feed": "campoargento",
-      "last_checked_at": "2026-12-28T21:30:03+00:00"
+      "last_checked_at": "2026-12-29T18:50:19+00:00"
     },
     {
       "id": 23,
@@ -147787,7 +147867,7 @@
       "annual": 11.5,
       "deval": 6.19,
       "quality": "Proxy: mediana de formulaciones listadas por proveedor",
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "source": "Campo Argento / precios de proveedores",
       "source_url": "https://campoargento.com/precios",
       "hist": [
@@ -148297,6 +148377,16 @@
           "unit": "USD/bolsa 40kg",
           "source": "Campo Argento / precios de proveedores",
           "quality": "proxy"
+        },
+        {
+          "date": "2026-12-28",
+          "price": 18.0,
+          "ars": null,
+          "fx": null,
+          "currency": null,
+          "unit": "USD/bolsa 40kg",
+          "source": "Campo Argento / precios de proveedores",
+          "quality": "proxy"
         }
       ],
       "update_mode": "scheduled_source",
@@ -148304,7 +148394,7 @@
       "refresh_note": "Listado inspeccionado; 3 precios actualizados. Los proxies agregan formulaciones distintas.",
       "source_feed": "campoargento",
       "source_observed_date_known": true,
-      "last_checked_at": "2026-12-28T21:30:03+00:00"
+      "last_checked_at": "2026-12-29T18:50:19+00:00"
     },
     {
       "id": 24,
@@ -148336,7 +148426,7 @@
       "refresh_status": "partial",
       "refresh_note": "Listado inspeccionado; 3 precios actualizados. Los proxies agregan formulaciones distintas.",
       "source_feed": "campoargento",
-      "last_checked_at": "2026-12-28T21:30:03+00:00"
+      "last_checked_at": "2026-12-29T18:50:19+00:00"
     },
     {
       "id": 25,
@@ -148372,9 +148462,9 @@
       "observations": [],
       "update_mode": "scheduled_source",
       "refresh_status": "error",
-      "refresh_note": "Se conserva el último precio: RNM current price was found but the previous-year comparable was not; preserving previous item",
+      "refresh_note": "Se conserva el último precio: No se pudo extraer el promedio RNM en USD/equipo",
       "source_feed": "maquinac",
-      "last_checked_at": "2026-12-28T21:30:03+00:00"
+      "last_checked_at": "2026-12-29T18:50:19+00:00"
     },
     {
       "id": 26,
@@ -148387,7 +148477,7 @@
       "annual": -21.39,
       "deval": 6.19,
       "quality": "Proxy estimativo: tarifa CATAC Abril 2026 convertida a USD con tipo de cambio actual; no es una cotización de transportista",
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "source": "Granos.ar · referencia de flete CATAC núcleo→Rosario",
       "source_url": "https://granos.ar/",
       "hist": [
@@ -148899,6 +148989,16 @@
           "unit": "USD/t · zona núcleo→Rosario",
           "source": "Granos.ar · referencia CATAC núcleo→Rosario",
           "quality": "proxy tariff converted at current FX"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 23.006191426236626,
+          "ars": 37500.0,
+          "fx": 1629.996,
+          "currency": null,
+          "unit": "USD/t · zona núcleo→Rosario",
+          "source": "Granos.ar · referencia CATAC núcleo→Rosario",
+          "quality": "proxy tariff converted at current FX"
         }
       ],
       "update_mode": "scheduled_source",
@@ -148907,8 +149007,8 @@
       "source_feed": "granosar-freight",
       "tariff_reference_date": "2026-04-01",
       "tariff_reference_ars_t": 37500.0,
-      "conversion_fx_date": "2026-12-28",
-      "last_checked_at": "2026-12-28T21:30:03+00:00"
+      "conversion_fx_date": "2026-12-29",
+      "last_checked_at": "2026-12-29T18:50:19+00:00"
     },
     {
       "id": 27,
@@ -148958,7 +149058,7 @@
       "refresh_note": "Se conserva último dato: 403 Client Error: Forbidden for url: https://pampaia.ar/agrodata/arrendamientos",
       "source_feed": "pampaia-rent",
       "page_verified_at": "2026-11-17",
-      "last_checked_at": "2026-12-28T21:30:03+00:00"
+      "last_checked_at": "2026-12-29T18:50:19+00:00"
     },
     {
       "id": 28,
@@ -148967,11 +149067,11 @@
       "cat": "Granos",
       "unit": "USD/t",
       "price": 180.0,
-      "ars": 291600.0,
-      "annual": 15.61,
-      "deval": 12.32,
+      "ars": 291780.0,
+      "annual": 15.42,
+      "deval": 12.03,
       "quality": "pizarra estimativa",
-      "date": "2026-12-23",
+      "date": "2026-12-28",
       "source": "ArgenFields · Cámara Arbitral de Cereales de Rosario",
       "source_url": "https://www.argenfields.com/datos/pizarra/sorgo.csv",
       "hist": [
@@ -148998,7 +149098,7 @@
         294000.0,
         282125.11,
         296190.0,
-        291600.0
+        291780.0
       ],
       "histLabels": [
         "Jan-25",
@@ -149026,9 +149126,9 @@
         "Nov-26",
         "Dec-26"
       ],
-      "real": 2.93,
+      "real": 3.02,
       "variationQuality": "observed",
-      "variationPeriod": "2025-12-23 → 2026-12-23",
+      "variationPeriod": "2025-12-29 → 2026-12-28",
       "variationMethod": "Calculado automáticamente con dos observaciones comparables de aproximadamente 12 meses. Para precios USD/unidad, la variación nominal es el equivalente ARS; la variación real descuenta la variación del tipo de cambio del mismo período.",
       "variationSourceUrl": "https://www.argenfields.com/datos/pizarra/sorgo.csv",
       "observations": [
@@ -165961,13 +166061,23 @@
           "unit": "USD/t",
           "source": "ArgenFields · Cámara Arbitral de Cereales de Rosario",
           "quality": "pizarra estimativa"
+        },
+        {
+          "date": "2026-12-28",
+          "price": 180.0,
+          "ars": null,
+          "fx": null,
+          "currency": "USD",
+          "unit": "USD/t",
+          "source": "ArgenFields · Cámara Arbitral de Cereales de Rosario",
+          "quality": "pizarra estimativa"
         }
       ],
       "update_mode": "scheduled_source",
       "refresh_status": "ok",
-      "refresh_note": "Cotización para 2026-12-23 cargada",
+      "refresh_note": "Cotización para 2026-12-28 cargada",
       "source_feed": "argenfields-rosario-csv",
-      "last_checked_at": "2026-12-28T21:30:03+00:00",
+      "last_checked_at": "2026-12-29T18:50:19+00:00",
       "currency": "USD"
     },
     {
@@ -165998,9 +166108,9 @@
       "observations": [],
       "update_mode": "scheduled_source",
       "refresh_status": "error",
-      "refresh_note": "No se sustituyó el valor: HTTPSConnectionPool(host='www.bccba.org.ar', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.bccba.org.ar', port=443) at 0x7ff97453e420>, 'Connection to www.bccba.org.ar timed out. (connect timeout=25)'))",
+      "refresh_note": "No se sustituyó el valor: No se encontró una cotización fechada y expresada en USD/t en la página",
       "source_feed": "bccba-peanut",
-      "last_checked_at": "2026-12-28T21:30:03+00:00"
+      "last_checked_at": "2026-12-29T18:50:19+00:00"
     },
     {
       "id": 30,
@@ -166297,7 +166407,7 @@
       "refresh_status": "partial",
       "refresh_note": "Capón general actualizado al 2026-12-02; convertido a USD/kg con tipo de cambio de referencia",
       "source_feed": "agromove-pork",
-      "last_checked_at": "2026-12-28T21:30:03+00:00"
+      "last_checked_at": "2026-12-29T18:50:19+00:00"
     }
   ]
 }
