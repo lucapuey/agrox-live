@@ -6,7 +6,7 @@
   "frequency": "Promedio mensual",
   "coverage": "2020-01 a 2026-10",
   "months_in_axis": 84,
-  "observations": 83,
+  "observations": 84,
   "source_change": "2020: BCP / Bloomberg – Argentina Up River (enero-junio). 2021-octubre 2026: CLAL TESEO – Mercado Rosario.",
   "warnings": [
     "Julio-diciembre 2020: sin dato mensual verificable en la planilla; se conserva el hueco y no se interpola.",
@@ -696,18 +696,18 @@
       "note": "Promedio aritmético de 18 observaciones diarias disponibles. Serie móvil de hasta 365 días; metodología/fuente distinta del histórico base."
     },
     {
-      "date": "2026-12",
+      "date": "2026-12-01",
       "year": 2026,
       "month": "Diciembre",
-      "price": null,
-      "source": "Sin dato verificable",
-      "note": "Período futuro/no publicado al momento de preparar el archivo."
+      "price": 355.12,
+      "source": "Granos.ar · promedio mensual de pizarra diaria",
+      "note": "Promedio aritmético de 18 observaciones diarias disponibles. Serie móvil de hasta 365 días; metodología/fuente distinta del histórico base."
     }
   ],
-  "updated_at": "2026-12-31T15:46:43-03:00",
+  "updated_at": "2027-01-01T15:52:18-03:00",
   "last_auto_extension": {
-    "checked_at": "2026-12-31T18:46:32+00:00",
-    "new_months_added_or_filled": 0,
+    "checked_at": "2027-01-01T18:52:04+00:00",
+    "new_months_added_or_filled": 1,
     "method": "Promedio aritmético de observaciones diarias de la pizarra Rosario, mínimo 5 días; meses base ya verificados no se sobrescriben."
   }
 }
